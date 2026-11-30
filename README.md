@@ -8,6 +8,11 @@
 
 ![ESP32-S3에서 실행 중인 MAYDAY OBI v1.10c](assets/mayday-obi-running-v1.10c.jpg)
 
+## 2026-11-30 · Deskgear 소개 개선 / Deskgear feature card
+
+- 펌웨어 설치 영역 아래에 독립된 Deskgear 소개 카드와 PXL4 ORBIT·PXL5 GLASS 화면을 배치했습니다.
+- Added a dedicated Deskgear feature card with the new ORBIT and GLASS display previews in both languages.
+
 ## 2026-11-12 · 홈페이지 화면 개선 / Homepage design update
 
 - 첫 화면의 반복 문구와 여백을 줄이고 **USB로 설치** 버튼을 눈에 잘 띄게 배치했습니다.

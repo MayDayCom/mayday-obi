@@ -105,6 +105,24 @@
 }
 .workbench-design .bms-box {border-radius:8px}
 
+/* Deskgear is a separate product, not an installer footnote. */
+.deskgear-feature {
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);align-items:center;
+  gap:clamp(18px,3vw,36px);padding:clamp(20px,3vw,32px);margin-top:10px;
+  background:#e7eee3;border:1px solid #adc3ae;border-left:4px solid var(--teal);border-radius:12px;
+}
+.deskgear-kicker {display:block;color:#37634a;font-size:12px;letter-spacing:.06em;font-weight:700;margin-bottom:10px}
+.deskgear-feature h3 {font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px;color:#213a2c}
+.deskgear-feature h3 span {display:inline-block;vertical-align:middle;font-size:10px;letter-spacing:.06em;padding:4px 7px;margin-left:5px;background:#f5dca7;color:#654b16;border-radius:4px}
+.deskgear-feature-copy p {margin:0 0 16px;color:#34483a;line-height:1.6}
+.deskgear-feature-copy small {display:block;margin-top:14px;color:#435a49;line-height:1.55;font-size:12px}
+.deskgear-feature-visual {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;color:#304c3b;text-decoration:none}
+.deskgear-feature-visual figure {margin:0;min-width:0}
+.deskgear-feature-visual img {display:block;width:100%;height:auto;border-radius:8px;border:1px solid #799184;box-shadow:0 6px 15px #213a2c1a}
+.deskgear-feature-visual figcaption {font-size:12px;font-weight:600;text-align:center;margin-top:7px;letter-spacing:.03em}
+.deskgear-feature-visual:hover img {border-color:var(--teal)}
+@media(max-width:720px){.deskgear-feature{grid-template-columns:1fr;gap:18px;padding:18px}.deskgear-feature-copy .btn{display:inline-flex}.deskgear-feature-visual{gap:9px}}
+
 @media (max-width:720px) {
   .workbench-design .nav-bar {min-height:56px}
   .workbench-design .hero {grid-template-columns:minmax(0, 1fr);gap:16px;padding-block:24px}
