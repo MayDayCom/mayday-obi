@@ -36,6 +36,16 @@ ESP32-S3용 펌웨어가 GitHub에 등록되어 있습니다. **현재 버전은
 - The website records completed USB installs, recoveries, and updates in Cloudflare D1 through a Worker. Repeat installs count separately.
 - [설치 건수 갱신 안내 / Install count refresh](docs/usb-install-count.md)
 
+## v1.11a 변경 사항 · What's new — 2026-12-03
+
+- **화면 밝기 조절** — 밝기 탭에서 10~100%를 5% 단위로 조절하고 즉시 확인할 수 있습니다. 저장한 밝기는 재부팅과 화면 꺼짐·슬립 복귀 후에도 유지됩니다.
+- **화면 설정 개선** — Wi-Fi 설정과 같은 제목·탭 디자인을 적용하고 터치하기 쉽게 탭 높이를 늘렸습니다. 화면 보호의 세 슬라이더를 유지하면서 ON/OFF·시간 표시를 고정 열로 정렬하고 슬라이더를 넓혔습니다.
+- **Brightness control** — Adjust brightness from 10–100% in 5% steps with immediate preview. Saved brightness is restored after reboot and wake.
+- **Display settings** — Wi-Fi-style tabs with taller touch targets, aligned protection switches and time values, and wider sliders.
+- 펌웨어 표시 버전 / Device version `v.1.11a`, 빌드 / Build `2026.12.03-1707`.
+
+[v1.11a 릴리즈 / Release](https://github.com/MayDayCom/mayday-obi/releases/tag/v1.11a)
+
 ## v1.10w 변경 사항 · What's new
 
 - **Wi-Fi 업데이트 보안** — Wi-Fi 업데이트 웹서버에 8자리 PIN 로그인을 추가했습니다.
