@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const t=(ko,en)=>ko;
+const compare=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+for(const file of ['assets/usb-target-identity.js']) {
+  const {targetIdentity,targetPanel}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(file,'utf8')).toString('base64'));
+  const current={product:'OBI',app:'v1.11a',running:'app0',target:'app1',...targetIdentity({TARGET_STATE:'KNOWN',TARGET_PRODUCT:'DESKGEAR',TARGET_APP:'v1.00n',TARGET_FW:'2026.12.03-1200'})};
+  let p=targetPanel(current,'OBI','v1.11a',compare,t);
+  assert.match(p.rows[1][1],/DESKGEAR v1.00n · app1/);
+  assert.match(p.rows[2][1],/OBI v1.11a · app0/);
+  assert.match(p.note,/DESKGEAR는 삭제/);
+  assert.doesNotMatch(p.note,/같은 버전/);
+  assert.equal(p.needsDecision,true);
+  assert.equal(p.identified,true);
+  p=targetPanel({...current,targetProduct:'OBI',targetApp:'v1.10w'},'OBI','v1.11a',compare,t);
+  assert.match(p.note,/새 버전/);
+  assert.equal(p.needsDecision,false);
+  p=targetPanel({...current,targetProduct:'OBI',targetApp:'v1.11a'},'OBI','v1.11a',compare,t);
+  assert.match(p.note,/같은 버전/);
+  p=targetPanel({...current,targetProduct:'OBI',targetApp:'v1.11b'},'OBI','v1.11a',compare,t);
+  assert.match(p.note,/더 높/);
+  p=targetPanel({...current,targetState:''},'OBI','v1.11a',compare,t);
+  assert.equal(p.identified,false);
+  assert.doesNotMatch(p.rows[1][1],/v1.11a/);
+  p=targetPanel({...current,targetState:'UNKNOWN'},'OBI','v1.11a',compare,t);
+  assert.equal(p.identified,false);
+  p=targetPanel({...current,targetState:'EMPTY'},'OBI','v1.11a',compare,t);
+  assert.equal(p.identified,true);
+  assert.match(p.rows[1][1],/펌웨어 없음/);
+  p=targetPanel({...current,product:'DESKGEAR',app:'v1.00o',running:'app1',target:'app0',targetProduct:'OBI',targetApp:'v1.11a'},'DESKGEAR','v1.00o',compare,(ko,en)=>en);
+  assert.match(p.note,/existing OBI will be removed/);
+  assert.match(p.rows[1][1],/OBI v1.11a · app0/);
+  assert.equal(targetPanel(null,'OBI','v1.11a',compare,t).identified,false);
+  console.log(file+': 9 target/legacy/cross-product scenarios passed');
+}

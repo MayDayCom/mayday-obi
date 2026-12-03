@@ -1,0 +1,19 @@
+--- a/src/UsbFirmwareUpdate.h
++++ b/src/UsbFirmwareUpdate.h
+@@ -188,9 +188,14 @@
+     const esp_partition_t *running = esp_ota_get_running_partition();
+     const esp_partition_t *next = esp_ota_get_next_update_partition(nullptr);
+     const bool supported = running && next && running->address != next->address;
+-    Serial.printf("MAYDAY_INFO|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|DEVICE_PROMPT=1|AUTO_BOOT=1\n",
++    const auto inactive = FirmwareSlots::readInactive();
++    const char *targetProduct = inactive.product == FirmwareSlots::Product::OBI ? "OBI" :
++      inactive.product == FirmwareSlots::Product::PXL ? "DESKGEAR" : "UNKNOWN";
++    const char *targetState = !inactive.bootable ? "EMPTY" :
++      inactive.product == FirmwareSlots::Product::Unknown ? "UNKNOWN" : "KNOWN";
++    Serial.printf("MAYDAY_INFO|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|DEVICE_PROMPT=1|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s\n",
+       APP_VERSION, FW_VERSION, supported ? 1 : 0, running ? running->label : "",
+-      next ? next->label : "", next ? (unsigned int)next->size : 0, (unsigned int)usbFirmwareChunkSize);
++      next ? next->label : "", next ? (unsigned int)next->size : 0, (unsigned int)usbFirmwareChunkSize, targetState, targetProduct, inactive.version, inactive.build);
+   } else if (!strncmp(line, "MAYDAY_OTA_BEGIN|", 17)) {
+     begin(line);
+   } else if (!strncmp(line, "MAYDAY_OTA_DATA|", 16)) {
