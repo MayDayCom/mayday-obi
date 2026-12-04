@@ -2,8 +2,8 @@
 
 ## 2026-12-04 · 펌웨어 표시 이름 / Firmware display names
 
-- 설치할·교체될·유지될 펌웨어 이름을 `MAYDAY_OBI`, `DESK_GEAR`로 통일했습니다. 파티션 우선 표기, 오른쪽 정렬, 실제 버전은 유지합니다.
-- Both language dialogs use MAYDAY_OBI / DESK_GEAR in firmware rows and replacement notices. Internal product IDs, USB commands and firmware BINs are unchanged.
+- 설치할·교체될·유지될 펌웨어 이름을 `MAYDAY_OBI`, `MAYDAY_DESK`로 통일했습니다. 파티션 우선 표기, 오른쪽 정렬, 실제 버전은 유지합니다.
+- Both language dialogs use MAYDAY_OBI / MAYDAY_DESK in firmware rows and replacement notices. Internal product IDs, USB commands and firmware BINs are unchanged.
 
 
 ## 2026-12-04 · 교체 대상 확인 후 USB 업데이트 / Confirm the firmware being replaced

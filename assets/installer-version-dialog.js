@@ -1,5 +1,5 @@
 import {probeSerialVersion} from './serial-version-probe.js?v=20261204-target-fix';
-import {targetIdentity, targetPanel, firmwareName} from './usb-target-identity.js?v=20261204-display-names';
+import {targetIdentity, targetPanel, firmwareName} from './usb-target-identity.js?v=20261204-mayday-desk';
 import { stageUsbFirmware } from './usb-ota-client.js?v=20261204-cross';
 import { recordFirmwareInstall } from './firmware-install-counter-client.js?v=20261112-d1';
 const english = document.documentElement.lang === 'en';

@@ -1,6 +1,6 @@
 export function firmwareName(product) {
   if (product === 'OBI' || product === 'MAYDAY_OBI') return 'MAYDAY_OBI';
-  if (['DESKGEAR', 'PXL', 'DESK_GEAR'].includes(product)) return 'DESK_GEAR';
+  if (['DESKGEAR', 'PXL', 'DESK_GEAR', 'MAYDAY_DESK'].includes(product)) return 'MAYDAY_DESK';
   return product;
 }
 

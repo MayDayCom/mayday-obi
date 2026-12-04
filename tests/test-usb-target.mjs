@@ -7,9 +7,9 @@ for(const file of ['assets/usb-target-identity.js']) {
   const current={usbOta:true,product:'OBI',app:'v1.11a',running:'app0',target:'app1',...targetIdentity({TARGET_STATE:'KNOWN',TARGET_PRODUCT:'DESKGEAR',TARGET_APP:'v1.00n',TARGET_FW:'2026.12.03-1200'})};
   let p=targetPanel(current,'OBI','v1.11a',compare,t);
   assert.equal(p.rows[0][1],'MAYDAY_OBI v1.11a');
-  assert.match(p.rows[1][1],/app1 · DESK_GEAR v1.00n/);
+  assert.match(p.rows[1][1],/app1 · MAYDAY_DESK v1.00n/);
   assert.match(p.rows[2][1],/app0 · MAYDAY_OBI v1.11a/);
-  assert.match(p.note,/DESK_GEAR는 삭제/);
+  assert.match(p.note,/MAYDAY_DESK는 삭제/);
   assert.doesNotMatch(p.note,/같은 버전/);
   assert.equal(p.needsDecision,true);
   assert.equal(p.identified,true);
