@@ -1,6 +1,6 @@
 {
   "name": "MAYDAY OBI",
-  "version": "v1.10c",
+  "version": "v1.11a",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "firmware.bin",
+          "path": "firmware.factory.bin",
           "offset": 0
         }
       ]

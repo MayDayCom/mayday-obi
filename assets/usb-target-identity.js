@@ -24,7 +24,7 @@ export function targetPanel(device, product, webVersion, compare, t) {
       `${device.product || 'OBI'} ${device.app} · ${device.running || unavailable}` : unavailable]
   ];
   const note = !identified
-    ? t('교체 대상 파티션의 펌웨어 정보를 확인할 수 없어 USB 업데이트를 시작할 수 없습니다. 기기의 Wi-Fi 업데이트로 대상 정보 조회를 지원하는 펌웨어를 먼저 설치해 주세요.', 'USB updating is unavailable because the target partition firmware could not be identified. First install firmware with target identity reporting using the device Wi-Fi updater.')
+    ? t(`${slot}의 기존 펌웨어 버전은 확인할 수 없습니다. 비어 있는 파티션일 수도 있습니다. 계속하면 ${slot}에 ${product} ${webVersion}를 저장하며, 기존 내용이 있으면 교체됩니다.`, `The existing firmware version on ${slot} is unknown; the partition may be empty. Continuing writes ${product} ${webVersion} to ${slot} and replaces any existing contents.`)
     : different
       ? t(`${slot}의 ${target}가 ${product} ${webVersion}로 교체됩니다. 기존 ${device.targetProduct}는 삭제됩니다.`, `${target} on ${slot} will be replaced by ${product} ${webVersion}. The existing ${device.targetProduct} will be removed.`)
       : empty
@@ -36,5 +36,5 @@ export function targetPanel(device, product, webVersion, compare, t) {
             : order === null
               ? t('교체 대상의 버전 순서를 확인할 수 없습니다. 계속하시겠습니까?', 'The target version order is unknown. Continue?')
               : t('교체 대상보다 새 버전입니다.', 'A newer version than the target is available.');
-  return {rows, note, identified, needsDecision: different || order === null || order >= 0};
+  return {rows, note, identified, canUpdate: !!device?.usbOta, needsDecision: different || order === null || order >= 0};
 }

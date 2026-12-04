@@ -4,7 +4,7 @@ const t=(ko,en)=>ko;
 const compare=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 for(const file of ['assets/usb-target-identity.js']) {
   const {targetIdentity,targetPanel}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(file,'utf8')).toString('base64'));
-  const current={product:'OBI',app:'v1.11a',running:'app0',target:'app1',...targetIdentity({TARGET_STATE:'KNOWN',TARGET_PRODUCT:'DESKGEAR',TARGET_APP:'v1.00n',TARGET_FW:'2026.12.03-1200'})};
+  const current={usbOta:true,product:'OBI',app:'v1.11a',running:'app0',target:'app1',...targetIdentity({TARGET_STATE:'KNOWN',TARGET_PRODUCT:'DESKGEAR',TARGET_APP:'v1.00n',TARGET_FW:'2026.12.03-1200'})};
   let p=targetPanel(current,'OBI','v1.11a',compare,t);
   assert.match(p.rows[1][1],/DESKGEAR v1.00n · app1/);
   assert.match(p.rows[2][1],/OBI v1.11a · app0/);
@@ -20,10 +20,10 @@ for(const file of ['assets/usb-target-identity.js']) {
   p=targetPanel({...current,targetProduct:'OBI',targetApp:'v1.11b'},'OBI','v1.11a',compare,t);
   assert.match(p.note,/더 높/);
   p=targetPanel({...current,targetState:''},'OBI','v1.11a',compare,t);
-  assert.equal(p.identified,false);
+  assert.equal(p.identified,false); assert.equal(p.canUpdate,true); assert.match(p.note,/app1/); assert.doesNotMatch(p.note,/開始|시작할 수 없/);
   assert.doesNotMatch(p.rows[1][1],/v1.11a/);
   p=targetPanel({...current,targetState:'UNKNOWN'},'OBI','v1.11a',compare,t);
-  assert.equal(p.identified,false);
+  assert.equal(p.identified,false); assert.equal(p.canUpdate,true); assert.match(p.note,/app1/); assert.doesNotMatch(p.note,/開始|시작할 수 없/);
   p=targetPanel({...current,targetState:'EMPTY'},'OBI','v1.11a',compare,t);
   assert.equal(p.identified,true);
   assert.match(p.rows[1][1],/펌웨어 없음/);
@@ -31,5 +31,7 @@ for(const file of ['assets/usb-target-identity.js']) {
   assert.match(p.note,/existing OBI will be removed/);
   assert.match(p.rows[1][1],/OBI v1.11a · app0/);
   assert.equal(targetPanel(null,'OBI','v1.11a',compare,t).identified,false);
+  assert.equal(targetPanel(null,'OBI','v1.11a',compare,t).canUpdate,false);
+  assert.equal(targetPanel({...current,usbOta:false},'OBI','v1.11a',compare,t).canUpdate,false);
   console.log(file+': 9 target/legacy/cross-product scenarios passed');
 }

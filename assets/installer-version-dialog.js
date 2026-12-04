@@ -1,5 +1,5 @@
-import {probeSerialVersion} from './serial-version-probe.js?v=20261204-connect';
-import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261203-target';
+import {probeSerialVersion} from './serial-version-probe.js?v=20261204-target-fix';
+import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261204-target-fix';
 import { stageUsbFirmware } from './usb-ota-client.js?v=20261110-transfer-speed';
 import { recordFirmwareInstall } from './firmware-install-counter-client.js?v=20261112-d1';
 const english = document.documentElement.lang === 'en';
@@ -176,7 +176,7 @@ function observeVersionPanel(dialog) {
     note.textContent = panel.note;
     card.append(note);
     const release = dialog._maydayUsbRelease;
-    if (device?.usbOta && release?.appBytes && panel.identified) {
+    if (panel.canUpdate && release?.appBytes) {
       attachUsbUpdate(dialog, card, action, note, release, device, needsDecision);
       content.prepend(card);
       return;
@@ -185,7 +185,7 @@ function observeVersionPanel(dialog) {
     if (device) {
       // A readable version alone does not authorize a factory overwrite.
       action.style.setProperty('display', 'none', 'important');
-      note.textContent = !panel.identified ? panel.note : release?.appBytes
+      note.textContent = release?.appBytes
         ? t('연결된 기기의 USB 업데이트 기능을 확인하지 못했습니다. 기기에 배포용 펌웨어가 설치되어 있는지 확인해 주세요.', 'USB update support could not be confirmed. Check that the device has the distributed firmware installed.')
         : t('일반 업데이트 파일이 아직 등록되지 않았습니다. 파일 등록 후 다시 확인해 주세요.', 'The app update file is not available yet. Check again after it is published.');
       const close = document.createElement('button');

@@ -37,6 +37,11 @@ export async function probeSerialVersion(port, command, parse, {timeoutMs = 1500
       }
       if (buffered.length > 4096) buffered = buffered.slice(-4096);
     }
+  } catch (error) {
+    // An unresponsive app is unknown, not necessarily a new/empty board.
+    // Cleanup must still succeed before the caller may offer factory confirmation.
+    if (error.message === 'USB_PROBE_WRITE_TIMEOUT') return null;
+    throw error;
   } finally {
     if (reader) {
       await bounded(reader.cancel(), cleanupMs, 'CANCEL');
