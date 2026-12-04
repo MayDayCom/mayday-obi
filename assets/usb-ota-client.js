@@ -1,5 +1,6 @@
 class SerialUpdateSession {
-  constructor(port) {
+  constructor(port, prefix) {
+    this.prefix = prefix;
     this.port = port;
     this.reader = port.readable.getReader();
     this.writer = port.writable.getWriter();
@@ -15,7 +16,7 @@ class SerialUpdateSession {
     while (true) {
       while (this.lines.length) {
         const line = this.lines.shift();
-        if (line.startsWith('MAYDAY_OTA|ERROR=')) throw new Error(line.slice(17));
+        if (line.startsWith(this.prefix + '_OTA|ERROR=')) throw new Error(line.slice(17));
         if (matches(line)) return line;
       }
       let timer;
@@ -30,7 +31,7 @@ class SerialUpdateSession {
       this.buffer += this.decoder.decode(next.value, {stream: true});
       const lines = this.buffer.split(/\r?\n/);
       this.buffer = (lines.pop() || '').slice(-4096);
-      this.lines.push(...lines.filter(line => line.startsWith('MAYDAY_OTA|')));
+      this.lines.push(...lines.filter(line => line.startsWith(this.prefix + '_OTA|')));
       if (this.lines.length > 32) throw new Error('USB_PROTOCOL');
     }
   }
@@ -54,20 +55,23 @@ export async function stageUsbFirmware(port, release, device, progress = () => {
       !release.appBytes || release.appBytes.length > device.size || !release.build) {
     throw new Error('USB_UPDATE_UNSUPPORTED');
   }
+  const incomingProduct = release.product || 'OBI';
+  if (device.product && device.product !== incomingProduct && !device.crossOta) throw new Error('USB_CROSS_UPGRADE_REQUIRED');
+  const prefix = device.protocol || (device.product === 'DESKGEAR' ? 'DGEARX' : 'MAYDAY');
   const bytes = release.appBytes;
   progress(null, {phase: 'hashing', sent: 0, total: bytes.length});
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const sha256 = [...hash].map(value => value.toString(16).padStart(2, '0')).join('');
-  const session = new SerialUpdateSession(port);
+  const session = new SerialUpdateSession(port, prefix);
   let boundary = true;
   let stagedComplete = false;
   let wantsDevicePrompt = !!device.devicePrompt;
   let rebooting = false;
   try {
     progress(null, {phase: 'preparing', sent: 0, total: bytes.length});
-    await session.write('MAYDAY_OTA_BEGIN|SIZE=' + bytes.length + '|SHA256=' + sha256 +
+    await session.write(prefix + '_OTA_BEGIN|SIZE=' + bytes.length + '|SHA256=' + sha256 +
       '|APP=' + release.version + '|FW=' + release.build);
-    const ready = fields(await session.response(line => line.startsWith('MAYDAY_OTA|READY|'), 30000));
+    const ready = fields(await session.response(line => line.startsWith(prefix + '_OTA|READY|'), 30000));
     if (ready.TARGET !== device.target || Number(ready.SIZE) !== bytes.length) throw new Error('USB_TARGET_CHANGED');
     const advertisedChunk = Number(ready.CHUNK || device.chunkSize || 128);
     if (!Number.isInteger(advertisedChunk) || advertisedChunk < 1 || advertisedChunk > 4096) throw new Error('USB_CHUNK_INVALID');
@@ -78,14 +82,14 @@ export async function stageUsbFirmware(port, release, device, progress = () => {
     for (let offset = 0; offset < bytes.length;) {
       const chunk = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
       boundary = false;
-      const header = encoder.encode('MAYDAY_OTA_DATA|OFFSET=' + offset + '|SIZE=' + chunk.length + '\n');
+      const header = encoder.encode(prefix + '_OTA_DATA|OFFSET=' + offset + '|SIZE=' + chunk.length + '\n');
       const packet = new Uint8Array(header.length + chunk.length);
       packet.set(header);
       packet.set(chunk, header.length);
       await session.write(packet);
-      const ack = await session.response(line => line.startsWith('MAYDAY_OTA|ACK='));
+      const ack = await session.response(line => line.startsWith(prefix + '_OTA|ACK='));
       offset += chunk.length;
-      if (Number(ack.slice('MAYDAY_OTA|ACK='.length)) !== offset) throw new Error('USB_ACK_MISMATCH');
+      if (Number(ack.slice((prefix + '_OTA|ACK=').length)) !== offset) throw new Error('USB_ACK_MISMATCH');
       boundary = true;
       const now = Date.now();
       if (offset === bytes.length || now - lastProgressAt >= 100) {
@@ -96,21 +100,21 @@ export async function stageUsbFirmware(port, release, device, progress = () => {
     }
     progress(null, {phase: 'verifying', sent: bytes.length, total: bytes.length});
     const deviceAutoBoot = options.autoRestart && ready.AUTO_BOOT === '1';
-    await session.write(deviceAutoBoot ? 'MAYDAY_OTA_END_AUTO' : 'MAYDAY_OTA_END');
-    const staged = fields(await session.response(line => line.startsWith('MAYDAY_OTA|STAGED|'), 30000));
+    await session.write(deviceAutoBoot ? prefix + '_OTA_END_AUTO' : prefix + '_OTA_END');
+    const staged = fields(await session.response(line => line.startsWith(prefix + '_OTA|STAGED|'), 30000));
     if (staged.TARGET !== device.target || staged.APP !== release.version || staged.FW !== release.build) {
       throw new Error('USB_STAGED_MISMATCH');
     }
     stagedComplete = true;
     if (options.autoRestart) {
-      if (!deviceAutoBoot) await session.write('MAYDAY_OTA_BOOT');
-      await session.response(line => line === 'MAYDAY_OTA|REBOOTING');
+      if (!deviceAutoBoot) await session.write(prefix + '_OTA_BOOT');
+      await session.response(line => line === prefix + '_OTA|REBOOTING');
       rebooting = true;
     }
     return {...staged, devicePrompt: wantsDevicePrompt, rebooting};
   } catch (error) {
     if (boundary) {
-      try { await session.write('MAYDAY_OTA_ABORT'); } catch {}
+      try { await session.write(prefix + '_OTA_ABORT'); } catch {}
     }
     throw error;
   } finally {
@@ -118,11 +122,11 @@ export async function stageUsbFirmware(port, release, device, progress = () => {
   }
 }
 export async function decideUsbFirmware(port, reboot) {
-  const session = new SerialUpdateSession(port);
+  const session = new SerialUpdateSession(port, prefix);
   let confirmed = false;
   try {
-    await session.write(reboot ? 'MAYDAY_OTA_BOOT' : 'MAYDAY_OTA_DEFER');
-    const expected = reboot ? 'MAYDAY_OTA|REBOOTING' : 'MAYDAY_OTA|DEFERRED';
+    await session.write(reboot ? prefix + '_OTA_BOOT' : prefix + '_OTA_DEFER');
+    const expected = reboot ? prefix + '_OTA|REBOOTING' : prefix + '_OTA|DEFERRED';
     await session.response(line => line === expected);
     confirmed = true;
   } finally {

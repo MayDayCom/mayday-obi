@@ -1,0 +1,41 @@
+--- a/src/UsbFirmwareUpdate.h
++++ b/src/UsbFirmwareUpdate.h
+@@ -91,22 +91,13 @@
+   return true;
+ }
+ static bool hasExpectedMetadata() {
+-  const char *app = uploadedApp + (uploadedApp[1] == '.' ? 2 : 1);
+-  char canonical[160], dotted[160];
+-  snprintf(canonical, sizeof(canonical), "MAYDAY_OBI_META_V1|board=jc3248w535|version=v%s|build=%s|END", app, uploadedBuild);
+-  snprintf(dotted, sizeof(dotted), "MAYDAY_OBI_META_V1|board=jc3248w535|version=v.%s|build=%s|END", app, uploadedBuild);
+-  uint8_t data[1152];
+-  for (uint32_t offset = 0; offset < total; offset += 1024) {
+-    size_t count = total - offset;
+-    if (count > sizeof(data)) count = sizeof(data);
+-    if (esp_partition_read(target, offset, data, count) != ESP_OK) return false;
+-    for (size_t i = 0; i < count; ++i) {
+-      if (i + strlen(canonical) <= count && !memcmp(data + i, canonical, strlen(canonical))) return true;
+-      if (i + strlen(dotted) <= count && !memcmp(data + i, dotted, strlen(dotted))) return true;
+-    }
+-    delay(0);
+-  }
+-  return false;
++  const auto info = FirmwareSlots::readInactive();
++  char normalized[24];
++  const char *numbers = uploadedApp + (uploadedApp[1] == '.' ? 2 : 1);
++  snprintf(normalized, sizeof(normalized), "v%s", numbers);
++  return info.bootable && info.partition == target &&
++    (info.product == FirmwareSlots::Product::OBI || info.product == FirmwareSlots::Product::PXL) &&
++    strcmp(info.version, normalized) == 0 && strcmp(info.build, uploadedBuild) == 0;
+ }
+ 
+ static void begin(const char *line) {
+@@ -193,7 +184,7 @@
+       inactive.product == FirmwareSlots::Product::PXL ? "DESKGEAR" : "UNKNOWN";
+     const char *targetState = !inactive.bootable ? "EMPTY" :
+       inactive.product == FirmwareSlots::Product::Unknown ? "UNKNOWN" : "KNOWN";
+-    Serial.printf("MAYDAY_INFO|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|DEVICE_PROMPT=1|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s\n",
++    Serial.printf("MAYDAY_INFO|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|DEVICE_PROMPT=1|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s|USB_CROSS=1\n",
+       APP_VERSION, FW_VERSION, supported ? 1 : 0, running ? running->label : "",
+       next ? next->label : "", next ? (unsigned int)next->size : 0, (unsigned int)usbFirmwareChunkSize, targetState, targetProduct, inactive.version, inactive.build);
+   } else if (!strncmp(line, "MAYDAY_OTA_BEGIN|", 17)) {

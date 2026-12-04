@@ -1,5 +1,15 @@
 # MAYDAY OBI
 
+## 2026-12-04 · OBI ↔ Deskgear USB 교체 / Cross-product USB installation
+
+- 실행 중인 제품에 맞는 MAYDAY/DGEARX USB 명령을 자동 선택합니다. 설치 페이지의 제품과 실행 제품이 달라도 전송할 수 있습니다.
+- 수신 펌웨어는 검증된 OBI/PXL 이미지를 모두 허용합니다. 전송 해시, 이미지 유효성, 같은 보드 메타데이터, 버전·빌드 확인은 유지합니다.
+- 대상 슬롯의 기존 프로그램 종류나 버전은 교체를 막는 조건이 아닙니다. 교체 대상과 삭제 경고를 표시하고 사용자 확인 후 진행합니다.
+- 이전 수신 펌웨어는 다른 제품을 최종 검증에서 거부하므로 USB_CROSS 지원이 없으면 쓰기를 시작하기 전에 수신 펌웨어 업데이트를 안내합니다. 해당 제품을 이번 빌드로 한 번 업데이트하면 상호 교체할 수 있습니다.
+- Automatically uses the running receiver protocol. Updated receivers accept both validated OBI and Deskgear app images; the inactive slot is the only write destination. Legacy cross-install is stopped before any write, with a link to update the running product once.
+- Simulation covers both protocols, both incoming products, legacy preflight (zero writes), and metadata mismatch. Hardware cross-install has not been tested. Firmware version numbers remain unchanged.
+
+
 ## 2026-12-04 · USB 업데이트 대상 정보 및 기존 기기 호환 수정
 
 - 대상 버전 미확인·메타데이터 없음은 USB 업데이트를 막는 조건에서 제외했습니다. USB OTA 지원과 서로 다른 실행/대상 슬롯, 저장 공간을 확인하면 일반 BIN 저장을 허용합니다.

@@ -1,6 +1,6 @@
 import {probeSerialVersion} from './serial-version-probe.js?v=20261204-target-fix';
 import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261204-target-fix';
-import { stageUsbFirmware } from './usb-ota-client.js?v=20261110-transfer-speed';
+import { stageUsbFirmware } from './usb-ota-client.js?v=20261204-cross';
 import { recordFirmwareInstall } from './firmware-install-counter-client.js?v=20261112-d1';
 const english = document.documentElement.lang === 'en';
 const t = (ko, en) => english ? en : ko;
@@ -22,14 +22,14 @@ function compareVersions(left, right) {
 
 // Query the running app without allowing a silent factory image to hang the dialog.
 async function queryVersion(port) {
-  return probeSerialVersion(port, 'MAYDAY_INFO?\nMAYDAY_VERSION?\n', line => {
+  return probeSerialVersion(port, 'DGEARX_INFO?\nMAYDAY_INFO?\nMAYDAY_VERSION?\n', line => {
         if (line.startsWith('MAYDAY_INFO|')) {
           const info = Object.fromEntries(line.split('|').slice(1).map(part => {
             const index = part.indexOf('=');
             return [part.slice(0, index), part.slice(index + 1)];
           }));
           if (info.APP && info.FW) return {
-            app: info.APP, build: info.FW, ...targetIdentity(info), product: info.PRODUCT || 'OBI',
+            app: info.APP, build: info.FW, crossOta: info.USB_CROSS === '1', protocol: info.PRODUCT === 'DESKGEAR' ? 'DGEARX' : 'MAYDAY', ...targetIdentity(info), product: info.PRODUCT || 'OBI',
             usbOta: info.USB_OTA === '1' && !!info.RUN && !!info.TARGET && info.RUN !== info.TARGET && Number(info.SIZE) > 0,
             running: info.RUN, target: info.TARGET, size: Number(info.SIZE), devicePrompt: info.DEVICE_PROMPT === '1', chunkSize: info.CHUNK ? Number(info.CHUNK) : 128
           };
@@ -127,11 +127,22 @@ function attachUsbUpdate(dialog, card, nativeAction, note, release, device, need
         USB_TIMEOUT: t('기기의 전송 응답이 없어 중단했습니다. 기기 화면을 확인하고 20초 후 다시 연결해 주세요.', 'The device stopped acknowledging the transfer. Check the device screen and reconnect after 20 seconds.'),
         HASH_MISMATCH: t('전송된 파일의 검증에 실패했습니다. 새 펌웨어를 적용하지 않았습니다.', 'Transferred file verification failed. The new firmware was not applied.'),
         IMAGE_INVALID: t('기기에서 펌웨어 파일을 검증하지 못했습니다. 올바른 일반 BIN 파일을 확인해 주세요.', 'The device could not validate the image. Check the app-only BIN file.'),
+        USB_CROSS_UPGRADE_REQUIRED: t('현재 실행 중인 ' + device.product + '의 USB 수신 코드는 다른 프로그램 설치를 지원하지 않습니다. 해당 프로그램을 이번 수정 빌드로 한 번 업데이트한 뒤 다시 연결해 주세요.', 'The running ' + device.product + ' USB receiver needs the cross-install update once before it can install another product.'),
         METADATA_MISMATCH: t('기기와 펌웨어 파일 정보가 맞지 않습니다. 배포 파일을 다시 확인해 주세요.', 'The firmware metadata does not match the device. Check the release files.')
       };
       note.textContent = failure[error.message] || t('업데이트 저장을 확인하지 못했습니다. 기기 화면과 USB 연결을 확인하고 20초 후 다시 연결해 주세요.', 'Could not confirm the saved update. Check the device and USB, then reconnect after 20 seconds.');
       actions.replaceChildren();
       button(t('닫기', 'Close'), () => dialog._closeDialog());
+      if (error.message === 'USB_CROSS_UPGRADE_REQUIRED') {
+        const link = document.createElement('a');
+        const deskgear = device.product === 'DESKGEAR';
+        link.href = deskgear ? 'https://maydaycom.github.io/mayday-deskgear/#update' : 'https://maydaycom.github.io/mayday-obi/#firmware';
+        link.textContent = t(device.product + ' USB 수신 기능 업데이트 ↗', 'Update ' + device.product + ' USB receiver ↗');
+        link.target = '_blank'; link.rel = 'noopener';
+        link.style.cssText = 'padding:10px 15px;color:#325e49;text-decoration:underline';
+        actions.append(link);
+      }
+
     } finally { setBusy(false); }
   }, true);
   start.style.minWidth = '200px';
