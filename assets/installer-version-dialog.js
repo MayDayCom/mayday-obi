@@ -1,5 +1,5 @@
 import {probeSerialVersion} from './serial-version-probe.js?v=20261204-target-fix';
-import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261204-target-fix';
+import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261204-slot-first';
 import { stageUsbFirmware } from './usb-ota-client.js?v=20261204-cross';
 import { recordFirmwareInstall } from './firmware-install-counter-client.js?v=20261112-d1';
 const english = document.documentElement.lang === 'en';
@@ -179,6 +179,8 @@ function observeVersionPanel(dialog) {
       const name = document.createElement('span'), version = document.createElement('b');
       name.textContent = label;
       version.textContent = value;
+      name.style.flexShrink = '0';
+      version.style.cssText = 'flex:1;min-width:0;text-align:right;font-variant-numeric:tabular-nums';
       row.append(name, version);
       card.append(row);
     }

@@ -1,5 +1,11 @@
 # MAYDAY OBI
 
+## 2026-12-04 · 펌웨어 표시 정렬 / Firmware row alignment
+
+- 교체·유지 펌웨어를 `app1 · DESKGEAR v1.00m`처럼 파티션부터 표기하고 값 전체를 오른쪽 정렬했습니다. 실제 버전 번호는 유지합니다.
+- Target and retained firmware rows show slot first, with right-aligned values and tabular numerals in both languages.
+
+
 ## 2026-12-04 · OBI ↔ Deskgear USB 교체 / Cross-product USB installation
 
 - 실행 중인 제품에 맞는 MAYDAY/DGEARX USB 명령을 자동 선택합니다. 설치 페이지의 제품과 실행 제품이 달라도 전송할 수 있습니다.

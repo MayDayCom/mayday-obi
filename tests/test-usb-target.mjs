@@ -6,8 +6,8 @@ for(const file of ['assets/usb-target-identity.js']) {
   const {targetIdentity,targetPanel}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(file,'utf8')).toString('base64'));
   const current={usbOta:true,product:'OBI',app:'v1.11a',running:'app0',target:'app1',...targetIdentity({TARGET_STATE:'KNOWN',TARGET_PRODUCT:'DESKGEAR',TARGET_APP:'v1.00n',TARGET_FW:'2026.12.03-1200'})};
   let p=targetPanel(current,'OBI','v1.11a',compare,t);
-  assert.match(p.rows[1][1],/DESKGEAR v1.00n · app1/);
-  assert.match(p.rows[2][1],/OBI v1.11a · app0/);
+  assert.match(p.rows[1][1],/app1 · DESKGEAR v1.00n/);
+  assert.match(p.rows[2][1],/app0 · OBI v1.11a/);
   assert.match(p.note,/DESKGEAR는 삭제/);
   assert.doesNotMatch(p.note,/같은 버전/);
   assert.equal(p.needsDecision,true);
@@ -29,7 +29,7 @@ for(const file of ['assets/usb-target-identity.js']) {
   assert.match(p.rows[1][1],/펌웨어 없음/);
   p=targetPanel({...current,product:'DESKGEAR',app:'v1.00o',running:'app1',target:'app0',targetProduct:'OBI',targetApp:'v1.11a'},'DESKGEAR','v1.00o',compare,(ko,en)=>en);
   assert.match(p.note,/existing OBI will be removed/);
-  assert.match(p.rows[1][1],/OBI v1.11a · app0/);
+  assert.match(p.rows[1][1],/app0 · OBI v1.11a/);
   assert.equal(targetPanel(null,'OBI','v1.11a',compare,t).identified,false);
   assert.equal(targetPanel(null,'OBI','v1.11a',compare,t).canUpdate,false);
   assert.equal(targetPanel({...current,usbOta:false},'OBI','v1.11a',compare,t).canUpdate,false);

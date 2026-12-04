@@ -19,9 +19,9 @@ export function targetPanel(device, product, webVersion, compare, t) {
     empty ? t('부팅 가능한 펌웨어 없음', 'No bootable firmware') : unavailable;
   const rows = [
     [t('설치할 펌웨어', 'Firmware to install'), `${product} ${webVersion}`],
-    [t('교체될 펌웨어', 'Firmware to replace'), `${target} · ${slot}`],
+    [t('교체될 펌웨어', 'Firmware to replace'), `${slot} · ${target}`],
     [t('유지될 펌웨어', 'Firmware to keep'), device ?
-      `${device.product || 'OBI'} ${device.app} · ${device.running || unavailable}` : unavailable]
+      `${device.running || unavailable} · ${device.product || 'OBI'} ${device.app}` : unavailable]
   ];
   const note = !identified
     ? t(`${slot}의 기존 펌웨어 버전은 확인할 수 없습니다. 비어 있는 파티션일 수도 있습니다. 계속하면 ${slot}에 ${product} ${webVersion}를 저장하며, 기존 내용이 있으면 교체됩니다.`, `The existing firmware version on ${slot} is unknown; the partition may be empty. Continuing writes ${product} ${webVersion} to ${slot} and replaces any existing contents.`)
