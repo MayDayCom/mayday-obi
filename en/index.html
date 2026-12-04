@@ -15,6 +15,7 @@
   <link rel="icon" type="image/jpeg" href="../assets/batterist-mayday-logo.jpg">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../workbench.css?v=20261130-deskgear">
+<link rel="stylesheet" href="../assets/installer-actions.css?v=20261204-factory">
 </head>
 <body class="workbench-design">
   <header class="site-header">
@@ -60,7 +61,7 @@
             <span slot="not-allowed">Open this page over HTTPS.</span>
           </esp-web-install-button>
           <esp-web-install-button id="usb-factory-installer" hidden>
-            <button slot="activate" class="btn btn-secondary" id="firmware-factory-install" type="button" disabled>First install / recovery</button>
+            <button slot="activate" class="btn btn-factory" id="firmware-factory-install" type="button" disabled>First install / recovery</button>
           </esp-web-install-button>
           <a class="btn btn-secondary" id="firmware-app-download" hidden download="firmware.bin">Download update ↓</a>
           <a class="btn btn-secondary" id="firmware-download" hidden download="firmware.factory.bin">Download factory / recovery ↓</a>

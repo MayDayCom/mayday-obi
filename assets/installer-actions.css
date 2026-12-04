@@ -1,0 +1,16 @@
+/* Shared OBI / Deskgear factory-install action. */
+.install-actions esp-web-install-button {display:inline-flex;max-width:100%;flex-shrink:0}
+.install-actions esp-web-install-button[hidden] {display:none}
+.install-actions .btn.btn-factory {
+  appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;max-width:100%;padding:12px 22px;border:2px solid #b8873d;border-radius:6px;
+  background:#f3dfb3;color:#503b1a;font-family:inherit;font-size:14px;font-weight:700;line-height:1.5;
+  text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;
+}
+.install-actions .btn.btn-factory:hover:not(:disabled) {background:#ecd09a;border-color:#936a29;text-decoration:none}
+.install-actions .btn.btn-factory:focus-visible {outline:3px solid #325e49;outline-offset:3px}
+.install-actions .btn.btn-factory:disabled {opacity:.55;cursor:not-allowed}
+@media(max-width:520px) {
+  .install-actions esp-web-install-button {width:100%}
+  .install-actions esp-web-install-button > button {width:100%;max-width:100%;white-space:normal}
+}
