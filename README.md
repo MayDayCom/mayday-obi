@@ -2,6 +2,8 @@
 
 ## 2026-12-04 · 교체 대상 확인 후 USB 업데이트 / Confirm the firmware being replaced
 
+**[MAYDAY OBI 홈페이지 바로가기](https://maydaycom.github.io/mayday-obi/)** · [배터리스트 메이데이 YouTube](https://www.youtube.com/@batterist_mayday)
+
 - 배포: **OBI v1.11a · 빌드 2026.12.04-1346**. 로컬 최신 빌드의 일반 BIN과 최초 설치·복구 BIN을 함께 확인했습니다. 버전 번호는 올리지 않습니다.
 - 설치 전에 실제로 **교체될 파티션의 프로그램·버전**을 보여주고 사용자 확인 후 업데이트합니다. 현재 실행 중인 펌웨어를 교체 대상으로 오인하지 않도록 구분합니다.
 - `app1 · DESKGEAR v1.00m`처럼 파티션부터 표시하고 값을 오른쪽 정렬합니다. 정보가 없거나 빈 슬롯이어도 저장 위치와 교체 경고를 표시한 뒤 일반 USB 업데이트를 허용합니다.
