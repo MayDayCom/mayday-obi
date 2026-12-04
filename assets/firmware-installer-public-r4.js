@@ -1,10 +1,12 @@
 import './installer-theme-public-r4.js?v=20261103-fixed-progress';
-import { installVersionDialogIntegration } from './installer-version-dialog.js?v=20261203-target';
+import { installVersionDialogIntegration } from './installer-version-dialog.js?v=20261204-connect';
 import { readFirmwareRelease } from './firmware-release.js?v=20261102-auto-release';
 const status = document.querySelector('#firmware-status');
 const message = document.querySelector('#firmware-message');
 const placeholder = document.querySelector('#firmware-pending');
 const installer = document.querySelector('#usb-installer');
+const factoryInstaller = document.querySelector('#usb-factory-installer');
+const factoryButton = document.querySelector('#firmware-factory-install');
 const download = document.querySelector('#firmware-download');
 const appDownload = document.querySelector('#firmware-app-download');
 const fileNote = document.querySelector('#firmware-file-note');
@@ -34,17 +36,17 @@ function showVersion(version) {
   document.querySelectorAll('#firmware .release-version').forEach(node => { node.textContent = version; });
 }
 confirmation.addEventListener('change', () => {
-  installButton.disabled = !ready || !confirmation.checked;
+  installButton.disabled = factoryButton.disabled = !ready || !confirmation.checked;
 });
 async function checkRelease() {
   if (checking || document.querySelector('ewt-install-dialog')) return;
   checking = true;
   ready = false;
   clearURLs();
-  installer.hidden = true;
+  installer.hidden = factoryInstaller.hidden = true;
   download.hidden = appDownload.hidden = true;
   placeholder.hidden = false;
-  installButton.disabled = true;
+  installButton.disabled = factoryButton.disabled = true;
   retry.hidden = true;
   showVersion(t('확인 중', 'Checking'));
   fileNote.textContent = '';
@@ -87,20 +89,24 @@ async function checkRelease() {
       builds: [{chipFamily: 'ESP32-S3', parts: [{path: factoryURL, offset: 0}]}]
     };
     const manifestURL = new URL(objectURL(JSON.stringify(manifest), 'application/json'));
+    const factoryManifestURL = new URL(objectURL(JSON.stringify(manifest), 'application/json'));
     clearTimeout(timer);
     timer = setTimeout(() => controller.abort(), 20000);
     await Promise.race([
       (async () => {
         await import('https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module');
         await installVersionDialogIntegration(manifestURL, release);
+        await installVersionDialogIntegration(factoryManifestURL, {...release, factoryOnly: true});
       })(),
       new Promise((_, reject) => controller.signal.addEventListener('abort', () => reject(new Error('library')), {once: true}))
     ]);
     installer.manifest = manifestURL.href;
     installer.setAttribute('manifest', manifestURL.href);
+    factoryInstaller.manifest = factoryManifestURL.href;
+    factoryInstaller.setAttribute('manifest', factoryManifestURL.href);
     ready = true;
-    installButton.disabled = !confirmation.checked;
-    installer.hidden = false;
+    installButton.disabled = factoryButton.disabled = !confirmation.checked;
+    installer.hidden = factoryInstaller.hidden = false;
     placeholder.hidden = true;
     say(t('USB 설치 가능', 'Ready to install'), t('USB 설치를 누르면 연결된 기기와 설치할 버전을 비교합니다.', 'Select USB Install to compare the connected device and release versions.'));
   } catch (error) {

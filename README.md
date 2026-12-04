@@ -1,5 +1,14 @@
 # MAYDAY OBI
 
+## 2026-12-04 · 출고 보드 최초 설치 연결 / Factory board connection
+
+- 새 보드 최초 설치·복구 버튼은 기존 펌웨어 조회를 건너뛰고 ESP Web Tools 통합 설치로 연결합니다. 설치·삭제 확인은 유지합니다.
+- 일반 USB 업데이트의 쓰기·읽기·스트림 정리·포트 재연결에 제한 시간을 적용해 무한 연결 대기를 방지합니다. 기존 파티션 정보 확인 절차는 유지합니다.
+- KST 공개 설치 페이지의 표준 ESP Web Tools + ESP32-S3 offset 0 통합 설치 흐름을 비교했습니다. 기존 사용자 업데이트와 최초 설치를 분리합니다.
+- First install / recovery bypasses app version probing and uses ESP Web Tools for the combined image. Confirmation and erase choices remain explicit. All normal version probe stages are bounded.
+- Validation: 9 simulated serial/factory scenarios and 9 target-version scenarios pass. COM7 (303A:1001) is enumerated; no device flashing or successful physical factory-install test has been performed for this change.
+- Reference: https://github.com/kenhsangtao/robotai/tree/main/makita
+
 ## 2026-12-03 · USB 업데이트 대상 표시 / USB update target identity
 
 - 설치창에서 실제 교체 대상 파티션의 프로그램·버전과 유지되는 실행 파티션을 구분합니다.
