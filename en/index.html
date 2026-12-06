@@ -16,7 +16,7 @@
 <link href="../assets/batterist-mayday-logo.jpg" rel="icon" type="image/jpeg"/>
 <link href="../styles.css" rel="stylesheet"/>
 <link href="../assets/installer-actions.css?v=20261204-factory" rel="stylesheet"/>
-<link href="../assets/site-refresh-r2.css?v=20261206-promo-bottom" rel="stylesheet"/></head>
+<link href="../assets/site-refresh-r2.css?v=20261206-before-bms" rel="stylesheet"/></head>
 <body class="refresh-design obi-page"><a class="skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#top"><img alt="Batterist Mayday" height="39" src="../assets/batterist-mayday-logo.jpg" width="39"/><span><strong>Batterist Mayday</strong><small>MAYDAY</small></span></a>
@@ -51,7 +51,6 @@
 <button class="install-retry" hidden="" id="firmware-retry" type="button">Check again</button>
 </div><p class="install-note">For a new board, choose <strong>First install / recovery</strong> to skip factory firmware version detection. Existing partitions and settings may be overwritten.</p><p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p></div><aside class="install-secondary"><h3>Update history</h3><p class="install-note"><strong>USB update</strong> · Review the target partition and firmware before confirming the update.</p><p class="install-note"><strong>v1.11a</strong> · Adjustable, saved screen brightness from 10–100%. Taller display tabs, aligned protection switches and time values, and wider sliders.</p><p class="install-note"><strong>v1.10w</strong> · Added 8-digit PIN login for Wi-Fi updates; device info shows OBI, version, and build date/time.</p><details class="install-help"><summary>USB port not listed or connection failed?</summary><p>Use a data cable, not a charge-only cable, and close other serial monitor programs. If the board still does not appear, hold BOOT, briefly press RESET, release BOOT, then reconnect. Button names and steps can vary by board.</p></details><noscript><p class="install-note">JavaScript is required for web installation. Enable JavaScript in your browser and reload this page.</p></noscript></aside></article>
 </div>
-
 </div></section>
 <section aria-labelledby="hardware-title" class="section section-muted" id="hardware"><div class="container">
 <div class="section-heading"><h2 id="hardware-title">Board &amp; wiring</h2><p>ESP32-S3 with a 3.5-inch touchscreen. See the board photos, <a class="inline-jump" href="#wiring">Makita communication wiring</a>, and <a class="inline-jump" href="#battery-power">battery power wiring</a>.</p></div>
@@ -108,7 +107,17 @@
 <p class="battery-power-caption">Use a protected 1-cell (1S) battery and check the actual polarity marked at P5.</p>
 </section>
 <div class="warning"><strong>For Makita LXT only</strong><span>Do not connect other battery platforms or boards with a different pinout.</span></div>
-<div class="bms-reference" id="bms-reference">
+<div class="related-product-inline"><article aria-labelledby="deskgear-title" class="deskgear-feature" id="deskgear">
+<div class="deskgear-feature-copy">
+<h3 id="deskgear-title">MAYDAY Deskgear <span>BETA</span></h3>
+<p>Five display themes for the clock, weather, timers, market prices and YouTube counter.</p>
+<a class="btn btn-primary" href="https://maydaycom.github.io/mayday-deskgear/en/">Explore Deskgear</a>
+</div>
+<a aria-label="Explore the new Deskgear display themes" class="deskgear-feature-visual" href="https://maydaycom.github.io/mayday-deskgear/en/#screens">
+<figure><img alt="PXL4 ORBIT clock face" height="320" loading="lazy" src="../assets/deskgear-orbit-clock.png" width="480"/><figcaption>PXL4 · ORBIT</figcaption></figure>
+<figure><img alt="PXL5 GLASS clock face" height="320" loading="lazy" src="../assets/deskgear-glass-clock.png" width="480"/><figcaption>PXL5 · GLASS</figcaption></figure>
+</a>
+</article></div><div class="bms-reference" id="bms-reference">
 <div class="bms-title"><h3>BMS reference</h3><p>Based on public information from the original OBI project. <strong>These boards have not been verified with MAYDAY OBI.</strong></p></div>
 <div class="bms-columns">
 <div class="bms-box bms-supported"><h4>Listed as supported</h4><ul>
@@ -140,17 +149,7 @@
 <p class="credit-detail">Original OBI: MIT License · Copyright (c) 2024 Martin Jansson. MAYDAY OBI is not affiliated with or endorsed by Makita.</p>
 </div>
 </div></section>
-<section aria-labelledby="deskgear-title" class="related-product-section"><div class="container"><article aria-labelledby="deskgear-title" class="deskgear-feature" id="deskgear">
-<div class="deskgear-feature-copy">
-<h3 id="deskgear-title">MAYDAY Deskgear <span>BETA</span></h3>
-<p>Five display themes for the clock, weather, timers, market prices and YouTube counter.</p>
-<a class="btn btn-primary" href="https://maydaycom.github.io/mayday-deskgear/en/">Explore Deskgear</a>
-</div>
-<a aria-label="Explore the new Deskgear display themes" class="deskgear-feature-visual" href="https://maydaycom.github.io/mayday-deskgear/en/#screens">
-<figure><img alt="PXL4 ORBIT clock face" height="320" loading="lazy" src="../assets/deskgear-orbit-clock.png" width="480"/><figcaption>PXL4 · ORBIT</figcaption></figure>
-<figure><img alt="PXL5 GLASS clock face" height="320" loading="lazy" src="../assets/deskgear-glass-clock.png" width="480"/><figcaption>PXL5 · GLASS</figcaption></figure>
-</a>
-</article></div></section></main>
+</main>
 <footer class="site-footer"><div class="container footer-line"><div class="footer-brand"><img alt="Batterist Mayday original logo" class="footer-brand-logo" height="46" loading="lazy" src="../assets/batterist-mayday-logo.jpg" width="46"/><span class="footer-brand-text"><strong>MAYDAY OBI</strong><span>© 2026 MAYDAY</span></span></div><div class="footer-links"><a href="https://github.com/MayDayCom/mayday-obi" rel="noopener noreferrer" target="_blank">GitHub</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener noreferrer" target="_blank">YouTube</a><a aria-label="View page statistics (opens in a new tab)" class="footer-hits" href="https://hits.sh/maydaycom.github.io/mayday-obi/" rel="noopener noreferrer" target="_blank" title="View page statistics (opens in a new tab)"><img alt="Page views" decoding="async" height="20" src="https://hits.sh/maydaycom.github.io/mayday-obi.svg?style=flat&amp;label=views&amp;color=325e49&amp;labelColor=626860"/></a></div></div></footer>
 <script src="../assets/firmware-installer-public-r4.js?v=20261204-mayday-desk" type="module"></script>
 <script src="../assets/firmware-install-count.js?v=20261112-d1-counter" type="module"></script>

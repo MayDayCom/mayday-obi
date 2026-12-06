@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- Deskgear 소개 위치를 지원 BMS 참고 바로 위로 조정하고 주변 배선 안내/BMS 영역과 간격을 맞췄습니다. / Positioned the Deskgear card immediately before supported BMS references and aligned its spacing with the surrounding hardware content.
+
 - Deskgear 소개를 설치 영역에서 본문 맨 아래(푸터 위)로 옮기고 기존 자리의 여백을 정리했습니다. 한글·영문에 동일하게 적용했습니다. / Moved the Deskgear feature card out of the installer to the end of the page before the footer, with spacing adjusted in both languages.
 
 - 반복된 제품 이름과 기존 Wi-Fi 전환 안내를 정리했습니다. 설치·최초 복구·다운로드·보드/배선·지원 BMS·집계 기능은 유지합니다. / Removed the repeated product label and obsolete Wi-Fi switching note while keeping installation, recovery, downloads, wiring, compatibility and counters.
