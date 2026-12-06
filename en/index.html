@@ -16,13 +16,13 @@
 <link href="../assets/batterist-mayday-logo.jpg" rel="icon" type="image/jpeg"/>
 <link href="../styles.css" rel="stylesheet"/>
 <link href="../assets/installer-actions.css?v=20261204-factory" rel="stylesheet"/>
-<link href="../assets/site-refresh.css?v=20261206-height" rel="stylesheet"/></head>
+<link href="../assets/site-refresh-r2.css?v=20261206-desktop2" rel="stylesheet"/></head>
 <body class="refresh-design obi-page"><a class="skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#top"><img alt="Batterist Mayday" height="39" src="../assets/batterist-mayday-logo.jpg" width="39"/><span><strong>Batterist Mayday</strong><small>MAYDAY</small></span></a>
-<nav aria-label="Products" class="product-switch"><a aria-current="page" href="https://maydaycom.github.io/mayday-obi/en/">OBI</a><a href="https://maydaycom.github.io/mayday-deskgear/en/">DESK</a></nav>
+<nav aria-label="Sections" class="section-nav"><a href="#firmware">Firmware</a><a href="#hardware">Hardware</a><a href="#wiring">Wiring</a><a href="#bms-reference">BMS</a><a href="#credits">Credits</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener" target="_blank">YouTube</a></nav><nav aria-label="Products" class="product-switch"><a aria-current="page" href="https://maydaycom.github.io/mayday-obi/en/">OBI</a><a href="https://maydaycom.github.io/mayday-deskgear/en/">DESK</a></nav>
 <a class="lang" href="../index.html" lang="ko">KOR</a>
-</div><nav aria-label="Sections" class="wrap section-nav"><a href="#firmware">Firmware</a><a href="#hardware">Hardware</a><a href="#wiring">Wiring</a><a href="#bms-reference">BMS</a><a href="#credits">Credits</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener" target="_blank">YouTube</a></nav></header>
+</div></header>
 <main id="main-content">
 <section class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy">
 <h1 id="hero-title"><span>Makita LXT,</span><span class="accent"><span>read and reset.</span></span></h1>
@@ -35,14 +35,21 @@
 <section aria-labelledby="firmware-title" class="section" id="firmware"><div class="container">
 <div class="section-heading"><h2 id="firmware-title">Install over USB</h2><p>Connect the board to your computer<br/>and install directly from this page.</p></div>
 <div class="release-layout"><article class="release-main">
-<div class="release-top"><span class="pill pill-amber" id="firmware-status">Preparing web installer</span></div>
-<h3>MAYDAY OBI · ESP32-S3 <span class="release-version">Checking</span></h3>
-<p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB installs completed <span></span></strong> <small>· Tracking since <time></time></small></p>
-<p aria-live="polite" id="firmware-message" role="status">Checking for available firmware.</p>
-<ol class="install-steps"><li>Open this page in Chrome or Edge on a computer.</li><li>Connect the board with a USB data cable.</li><li>Click Install, select the board's USB port, and review the versions in the dialog.</li><li>Keep the cable connected until installation is complete.</li></ol>
-<div class="install-safety"><p class="install-note">For the <a class="inline-jump" href="#hardware">3.5-inch board shown below</a>. Disconnect the Makita battery before installation. Depending on the install option, existing settings may be erased.</p>
-<label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> I have the supported board, disconnected the battery, and understand that saved settings may be erased.</label></div>
-<div class="install-actions">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="install-primary"><div class="release-top"><span class="pill pill-amber" id="firmware-status">Preparing web installer</span></div><h3>MAYDAY OBI · ESP32-S3 <span class="release-version">Checking</span></h3><p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB installs completed <span></span></strong> <small>· Tracking since <time></time></small></p><p aria-live="polite" id="firmware-message" role="status">Checking for available firmware.</p><ol class="install-steps"><li>Open this page in Chrome or Edge on a computer.</li><li>Connect the board with a USB data cable.</li><li>Click Install, select the board's USB port, and review the versions in the dialog.</li><li>Keep the cable connected until installation is complete.</li></ol><div class="install-safety"><p class="install-note">For the <a class="inline-jump" href="#hardware">3.5-inch board shown below</a>. Disconnect the Makita battery before installation. Depending on the install option, existing settings may be erased.</p>
+<label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> I have the supported board, disconnected the battery, and understand that saved settings may be erased.</label></div><div class="install-actions">
 <button class="btn btn-primary" disabled="" id="firmware-pending" type="button">Install firmware over USB</button>
 <esp-web-install-button hidden="" id="usb-installer">
 <button class="btn btn-primary" disabled="" id="firmware-install" slot="activate" type="button">Install firmware over USB</button>
@@ -55,14 +62,7 @@
 <a class="btn btn-secondary" download="firmware.bin" hidden="" id="firmware-app-download">Download update ↓</a>
 <a class="btn btn-secondary" download="firmware.factory.bin" hidden="" id="firmware-download">Download factory / recovery ↓</a>
 <button class="install-retry" hidden="" id="firmware-retry" type="button">Check again</button>
-</div>
-<p class="install-note">For a new board, choose <strong>First install / recovery</strong> to skip factory firmware version detection. Existing partitions and settings may be overwritten.</p>
-<p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p>
-<p class="install-note"><strong>USB update</strong> · Review the target partition and firmware before confirming the update.</p><p class="install-note"><strong>v1.11a</strong> · Adjustable, saved screen brightness from 10–100%. Taller display tabs, aligned protection switches and time values, and wider sliders.</p>
-<p class="install-note"><strong>v1.10w</strong> · Added 8-digit PIN login for Wi-Fi updates; device info shows OBI, version, and build date/time.</p>
-<details class="install-help"><summary>USB port not listed or connection failed?</summary><p>Use a data cable, not a charge-only cable, and close other serial monitor programs. If the board still does not appear, hold BOOT, briefly press RESET, release BOOT, then reconnect. Button names and steps can vary by board.</p></details>
-<noscript><p class="install-note">JavaScript is required for web installation. Enable JavaScript in your browser and reload this page.</p></noscript>
-</article>
+</div><p class="install-note">For a new board, choose <strong>First install / recovery</strong> to skip factory firmware version detection. Existing partitions and settings may be overwritten.</p><p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p></div><aside class="install-secondary"><h3>Update history</h3><p class="install-note"><strong>USB update</strong> · Review the target partition and firmware before confirming the update.</p><p class="install-note"><strong>v1.11a</strong> · Adjustable, saved screen brightness from 10–100%. Taller display tabs, aligned protection switches and time values, and wider sliders.</p><p class="install-note"><strong>v1.10w</strong> · Added 8-digit PIN login for Wi-Fi updates; device info shows OBI, version, and build date/time.</p><details class="install-help"><summary>USB port not listed or connection failed?</summary><p>Use a data cable, not a charge-only cable, and close other serial monitor programs. If the board still does not appear, hold BOOT, briefly press RESET, release BOOT, then reconnect. Button names and steps can vary by board.</p></details><noscript><p class="install-note">JavaScript is required for web installation. Enable JavaScript in your browser and reload this page.</p></noscript></aside></article>
 </div>
 <article aria-labelledby="deskgear-title" class="deskgear-feature" id="deskgear">
 <div class="deskgear-feature-copy">

@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- PC 구도를 재정리했습니다. 메뉴를 한 줄로 통합하고 제목·이미지·섹션 간격을 조정했습니다. USB 설치 조작과 업데이트 기록을 나누어 빈 왼쪽 열을 제거했으며, 세로로 긴 데스크톱 보기에서는 한 열로 표시합니다. / Rebalanced desktop typography, imagery and spacing; combined desktop navigation and separated installation controls from update history. Tall portrait desktop viewports use a single-column layout.
+
 - 첫 화면의 브라우저 높이 강제 채움을 제거했습니다. PC와 모바일 데스크톱 보기에서 화면이 세로로 길어도 과도한 빈 공간이 생기지 않습니다. / Removed viewport-height hero sizing to prevent excessive whitespace on tall desktop viewports and mobile desktop mode.
 
 - 승인한 OBI·DESK 미리보기 디자인을 한글·영문 홈페이지에 적용했습니다. 공통 로고·제품 이동·메뉴·폰트를 정리하고 불필요한 대각선 화살표와 모호한 홍보 문구를 제거했습니다.

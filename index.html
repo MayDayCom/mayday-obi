@@ -16,13 +16,13 @@
 <link href="assets/batterist-mayday-logo.jpg" rel="icon" type="image/jpeg"/>
 <link href="styles.css" rel="stylesheet"/>
 <link href="assets/installer-actions.css?v=20261204-factory" rel="stylesheet"/>
-<link href="assets/site-refresh.css?v=20261206-height" rel="stylesheet"/></head>
+<link href="assets/site-refresh-r2.css?v=20261206-desktop2" rel="stylesheet"/></head>
 <body class="refresh-design obi-page"><a class="skip" href="#main-content">본문으로 이동</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#top"><img alt="배터리스트 메이데이" height="39" src="assets/batterist-mayday-logo.jpg" width="39"/><span><strong>배터리스트 메이데이</strong><small>MAYDAY</small></span></a>
-<nav aria-label="제품" class="product-switch"><a aria-current="page" href="https://maydaycom.github.io/mayday-obi/">OBI</a><a href="https://maydaycom.github.io/mayday-deskgear/">DESK</a></nav>
+<nav aria-label="주요 메뉴" class="section-nav"><a href="#firmware">펌웨어</a><a href="#hardware">사용 보드</a><a href="#wiring">배선도</a><a href="#bms-reference">BMS 참고</a><a href="#credits">출처</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener" target="_blank">YouTube</a></nav><nav aria-label="제품" class="product-switch"><a aria-current="page" href="https://maydaycom.github.io/mayday-obi/">OBI</a><a href="https://maydaycom.github.io/mayday-deskgear/">DESK</a></nav>
 <a class="lang" href="en/" lang="en">ENG</a>
-</div><nav aria-label="주요 메뉴" class="wrap section-nav"><a href="#firmware">펌웨어</a><a href="#hardware">사용 보드</a><a href="#wiring">배선도</a><a href="#bms-reference">BMS 참고</a><a href="#credits">출처</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener" target="_blank">YouTube</a></nav></header>
+</div></header>
 <main id="main-content">
 <section class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy">
 <h1 id="hero-title"><span>마끼다 LXT,</span><span class="accent"><span>배터리 진단·리셋.</span></span></h1>
@@ -35,14 +35,21 @@
 <section aria-labelledby="firmware-title" class="section" id="firmware"><div class="container">
 <div class="section-heading"><h2 id="firmware-title">USB로 설치하기</h2><p>컴퓨터와 보드를 연결하면<br/>여기서 바로 설치할 수 있습니다.</p></div>
 <div class="release-layout"><article class="release-main">
-<div class="release-top"><span class="pill pill-amber" id="firmware-status">웹 설치 준비</span></div>
-<h3>MAYDAY OBI · ESP32-S3 <span class="release-version">확인 중</span></h3>
-<p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB 설치 완료 <span></span>건</strong> <small>· 집계 시작 <time></time></small></p>
-<p aria-live="polite" id="firmware-message" role="status">설치 가능한 펌웨어를 확인하고 있습니다.</p>
-<ol class="install-steps"><li>PC의 Chrome 또는 Edge에서 이 페이지를 엽니다.</li><li>데이터 전송이 가능한 USB 케이블로 보드를 연결합니다.</li><li>설치 버튼을 누르고 USB 포트를 선택한 뒤, 팝업에서 버전을 확인합니다.</li><li>설치 완료 안내가 나올 때까지 케이블을 연결해 둡니다.</li></ol>
-<div class="install-safety"><p class="install-note">이 홈페이지에 안내된 <a class="inline-jump" href="#hardware">3.5인치 보드</a>용입니다. 설치 중에는 마끼다 배터리 연결을 분리해 주세요. 설치 방식과 지우기 선택에 따라 기존 설정이 초기화될 수 있습니다.</p>
-<label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> 사용 보드가 맞고, 배터리 연결을 분리했으며 설정 초기화 가능성을 확인했습니다.</label></div>
-<div class="install-actions">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="install-primary"><div class="release-top"><span class="pill pill-amber" id="firmware-status">웹 설치 준비</span></div><h3>MAYDAY OBI · ESP32-S3 <span class="release-version">확인 중</span></h3><p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB 설치 완료 <span></span>건</strong> <small>· 집계 시작 <time></time></small></p><p aria-live="polite" id="firmware-message" role="status">설치 가능한 펌웨어를 확인하고 있습니다.</p><ol class="install-steps"><li>PC의 Chrome 또는 Edge에서 이 페이지를 엽니다.</li><li>데이터 전송이 가능한 USB 케이블로 보드를 연결합니다.</li><li>설치 버튼을 누르고 USB 포트를 선택한 뒤, 팝업에서 버전을 확인합니다.</li><li>설치 완료 안내가 나올 때까지 케이블을 연결해 둡니다.</li></ol><div class="install-safety"><p class="install-note">이 홈페이지에 안내된 <a class="inline-jump" href="#hardware">3.5인치 보드</a>용입니다. 설치 중에는 마끼다 배터리 연결을 분리해 주세요. 설치 방식과 지우기 선택에 따라 기존 설정이 초기화될 수 있습니다.</p>
+<label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> 사용 보드가 맞고, 배터리 연결을 분리했으며 설정 초기화 가능성을 확인했습니다.</label></div><div class="install-actions">
 <button class="btn btn-primary" disabled="" id="firmware-pending" type="button">USB로 펌웨어 설치</button>
 <esp-web-install-button hidden="" id="usb-installer">
 <button class="btn btn-primary" disabled="" id="firmware-install" slot="activate" type="button">USB로 펌웨어 설치</button>
@@ -55,14 +62,7 @@
 <a class="btn btn-secondary" download="firmware.bin" hidden="" id="firmware-app-download">업데이트용 BIN ↓</a>
 <a class="btn btn-secondary" download="firmware.factory.bin" hidden="" id="firmware-download">최초 설치·복구용 BIN ↓</a>
 <button class="install-retry" hidden="" id="firmware-retry" type="button">다시 확인</button>
-</div>
-<p class="install-note">처음 구입한 보드는 <strong>새 보드 최초 설치·복구</strong>를 선택하세요. 출고 펌웨어의 버전 조회를 건너뜁니다. 기존 파티션과 설정은 덮어써질 수 있습니다.</p>
-<p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p>
-<p class="install-note"><strong>USB 업데이트 개선</strong> · 실제로 교체될 파티션과 펌웨어 정보를 확인한 뒤 업데이트합니다.</p><p class="install-note"><strong>v1.11a</strong> · 화면 밝기 10~100% 조절과 저장을 지원합니다. 화면 설정 탭을 키우고, 화면 보호 스위치·시간 정렬과 슬라이더를 개선했습니다.</p>
-<p class="install-note"><strong>v1.10w</strong> · Wi-Fi 업데이트에 8자리 PIN 로그인을 추가하고, 기기 화면에 OBI·버전·빌드 날짜와 시각을 표시합니다.</p>
-<details class="install-help"><summary>USB 포트가 보이지 않거나 연결되지 않나요?</summary><p>충전 전용 케이블 대신 데이터 케이블을 사용하고, 다른 프로그램의 시리얼 모니터를 닫아 주세요. 그래도 연결되지 않으면 보드의 BOOT 버튼을 누른 상태에서 RESET을 짧게 누른 뒤 BOOT을 놓고 다시 연결해 보세요. 보드에 따라 버튼 이름과 진입 방법이 다를 수 있습니다.</p></details>
-<noscript><p class="install-note">웹 설치에는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 허용한 뒤 다시 열어 주세요.</p></noscript>
-</article>
+</div><p class="install-note">처음 구입한 보드는 <strong>새 보드 최초 설치·복구</strong>를 선택하세요. 출고 펌웨어의 버전 조회를 건너뜁니다. 기존 파티션과 설정은 덮어써질 수 있습니다.</p><p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p></div><aside class="install-secondary"><h3>업데이트 기록</h3><p class="install-note"><strong>USB 업데이트 개선</strong> · 실제로 교체될 파티션과 펌웨어 정보를 확인한 뒤 업데이트합니다.</p><p class="install-note"><strong>v1.11a</strong> · 화면 밝기 10~100% 조절과 저장을 지원합니다. 화면 설정 탭을 키우고, 화면 보호 스위치·시간 정렬과 슬라이더를 개선했습니다.</p><p class="install-note"><strong>v1.10w</strong> · Wi-Fi 업데이트에 8자리 PIN 로그인을 추가하고, 기기 화면에 OBI·버전·빌드 날짜와 시각을 표시합니다.</p><details class="install-help"><summary>USB 포트가 보이지 않거나 연결되지 않나요?</summary><p>충전 전용 케이블 대신 데이터 케이블을 사용하고, 다른 프로그램의 시리얼 모니터를 닫아 주세요. 그래도 연결되지 않으면 보드의 BOOT 버튼을 누른 상태에서 RESET을 짧게 누른 뒤 BOOT을 놓고 다시 연결해 보세요. 보드에 따라 버튼 이름과 진입 방법이 다를 수 있습니다.</p></details><noscript><p class="install-note">웹 설치에는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 허용한 뒤 다시 열어 주세요.</p></noscript></aside></article>
 </div>
 <article aria-labelledby="deskgear-title" class="deskgear-feature" id="deskgear">
 <div class="deskgear-feature-copy">
