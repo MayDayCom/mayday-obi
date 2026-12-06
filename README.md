@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- Deskgear 소개를 설치 영역에서 본문 맨 아래(푸터 위)로 옮기고 기존 자리의 여백을 정리했습니다. 한글·영문에 동일하게 적용했습니다. / Moved the Deskgear feature card out of the installer to the end of the page before the footer, with spacing adjusted in both languages.
+
 - 반복된 제품 이름과 기존 Wi-Fi 전환 안내를 정리했습니다. 설치·최초 복구·다운로드·보드/배선·지원 BMS·집계 기능은 유지합니다. / Removed the repeated product label and obsolete Wi-Fi switching note while keeping installation, recovery, downloads, wiring, compatibility and counters.
 
 - PC 구도를 재정리했습니다. 메뉴를 한 줄로 통합하고 제목·이미지·섹션 간격을 조정했습니다. USB 설치 조작과 업데이트 기록을 나누어 빈 왼쪽 열을 제거했으며, 세로로 긴 데스크톱 보기에서는 한 열로 표시합니다. / Rebalanced desktop typography, imagery and spacing; combined desktop navigation and separated installation controls from update history. Tall portrait desktop viewports use a single-column layout.

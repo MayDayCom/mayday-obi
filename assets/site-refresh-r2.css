@@ -234,3 +234,8 @@ dialog{width:min(490px,calc(100% - 32px));padding:0;border:0;border-radius:18px;
  .refresh-design .install-primary>h3{font-size:19px}
  .refresh-design .detail-grid{gap:28px}
 }
+
+/* Related Deskgear project follows all OBI content, immediately before the footer. */
+.refresh-design .related-product-section{padding:40px 0;background:var(--paper)}
+.refresh-design .related-product-section .deskgear-feature{margin:0}
+@media(max-width:760px){.refresh-design .related-product-section{padding:32px 0}}
