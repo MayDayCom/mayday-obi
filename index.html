@@ -1,186 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="alternate" hreflang="en" href="https://maydaycom.github.io/mayday-obi/en/">
-  <link rel="alternate" hreflang="ko" href="https://maydaycom.github.io/mayday-obi/">
-  <meta name="description" content="MAYDAY OBI — 마끼다 LXT 배터리용 ESP32-S3 3.5인치 진단 프로젝트. 펌웨어 배포 상태, 실제 보드 사진, 배선도와 BMS 지원 참고자료.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MAYDAY OBI | Makita LXT">
-  <meta property="og:description" content="ESP32-S3 3.5인치로 직접 만든 마끼다 LXT 배터리 진단 장치">
-  <meta property="og:image" content="https://maydaycom.github.io/mayday-obi/assets/mayday-obi-running-v1.10c.jpg">
-  <meta name="theme-color" content="#f5f3ec">
-  <title>MAYDAY OBI | 마끼다 LXT 배터리 진단 프로젝트</title>
-  <link rel="icon" type="image/jpeg" href="assets/batterist-mayday-logo.jpg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="workbench.css?v=20261130-deskgear">
-<link rel="stylesheet" href="assets/installer-actions.css?v=20261204-factory">
-</head>
-<body class="workbench-design">
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="#top" class="wordmark" aria-label="MAYDAY OBI 홈"><img src="assets/batterist-mayday-logo.jpg" alt="배터리스트 메이데이 원본 로고" class="brand-logo" width="48" height="48"><span>MAYDAY<span class="brand-accent"> OBI</span></span></a>
-      <nav aria-label="주요 메뉴" class="nav-links"><a href="#firmware">펌웨어</a><a href="#hardware">사용 보드</a><a href="#wiring">배선도</a><a href="#bms-reference">BMS 참고</a><a href="#credits">출처</a></nav>
-      <a href="https://www.youtube.com/@batterist_mayday" target="_blank" rel="noopener noreferrer" class="nav-youtube"><span class="play-symbol">▶</span> YouTube <span aria-hidden="true">↗</span></a><a class="nav-language" href="en/" lang="en" hreflang="en" aria-label="영문 페이지 보기">ENG</a>
-    </div>
-    <nav class="mobile-section-nav container" aria-label="모바일 빠른 이동"><a href="#firmware">펌웨어</a><a href="#hardware">보드</a><a href="#wiring">배선</a><a href="#bms-reference">BMS</a><a href="#credits">출처</a></nav>
-  </header>
-
-  <main id="top">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">배터리스트 메이데이</h1>
-        <p class="hero-product">마끼다 LXT 배터리 진단·리셋</p>
-        <p class="hero-subtitle">ESP32-S3와 3.5인치 터치스크린으로 만든 진단기입니다. 배터리의 전압과 상태를 화면에서 확인할 수 있습니다.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="#firmware">USB로 설치 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#hardware">보드·연결 보기 <span aria-hidden="true">↓</span></a></div>
-        </div>
-      <div class="hero-visual" aria-label="MAYDAY OBI가 실제 실행 중인 3.5인치 ESP32-S3 장치 사진">
-        <figure class="hero-product-photo">
-          <img src="assets/mayday-obi-running-v1.10c.jpg" alt="3.5인치 ESP32-S3 장치에서 실행 중인 MAYDAY OBI v1.10c 보정된 구동 화면" width="1536" height="1024" fetchpriority="high" decoding="async">
-          <figcaption>실제 구동 화면 · v1.10c</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="firmware" aria-labelledby="firmware-title"><div class="container">
-      <div class="section-heading"><h2 id="firmware-title">USB로 설치하기</h2><p>컴퓨터와 보드를 연결하면<br>여기서 바로 설치할 수 있습니다.</p></div>
-      <div class="release-layout"><article class="release-main">
-        <div class="release-top"><span class="pill pill-amber" id="firmware-status">웹 설치 준비</span></div>
-        <h3>MAYDAY OBI · ESP32-S3 <span class="release-version">확인 중</span></h3>
-        <p id="firmware-install-count" class="release-install-count" hidden><strong>USB 설치 완료 <span></span>건</strong> <small>· 집계 시작 <time></time></small></p>
-        <p id="firmware-message" role="status" aria-live="polite">설치 가능한 펌웨어를 확인하고 있습니다.</p>
-        <ol class="install-steps"><li>PC의 Chrome 또는 Edge에서 이 페이지를 엽니다.</li><li>데이터 전송이 가능한 USB 케이블로 보드를 연결합니다.</li><li>설치 버튼을 누르고 USB 포트를 선택한 뒤, 팝업에서 버전을 확인합니다.</li><li>설치 완료 안내가 나올 때까지 케이블을 연결해 둡니다.</li></ol>
-        <div class="install-safety"><p class="install-note">이 홈페이지에 안내된 <a class="inline-jump" href="#hardware">3.5인치 보드</a>용입니다. 설치 중에는 마끼다 배터리 연결을 분리해 주세요. 설치 방식과 지우기 선택에 따라 기존 설정이 초기화될 수 있습니다.</p>
-        <label class="install-confirm"><input type="checkbox" id="firmware-confirm"> 사용 보드가 맞고, 배터리 연결을 분리했으며 설정 초기화 가능성을 확인했습니다.</label></div>
-        <div class="install-actions">
-          <button class="btn btn-primary" id="firmware-pending" type="button" disabled>USB로 펌웨어 설치</button>
-          <esp-web-install-button id="usb-installer" hidden>
-            <button slot="activate" class="btn btn-primary" id="firmware-install" type="button" disabled>USB로 펌웨어 설치</button>
-            <span slot="unsupported">PC의 Chrome 또는 Edge에서 열어 주세요.</span>
-            <span slot="not-allowed">HTTPS 주소에서 열어 주세요.</span>
-          </esp-web-install-button>
-          <esp-web-install-button id="usb-factory-installer" hidden>
-            <button slot="activate" class="btn btn-factory" id="firmware-factory-install" type="button" disabled>새 보드 최초 설치·복구</button>
-          </esp-web-install-button>
-          <a class="btn btn-secondary" id="firmware-app-download" hidden download="firmware.bin">업데이트용 BIN ↓</a>
-          <a class="btn btn-secondary" id="firmware-download" hidden download="firmware.factory.bin">최초 설치·복구용 BIN ↓</a>
-          <button class="install-retry" id="firmware-retry" type="button" hidden>다시 확인</button>
-        </div>
-        <p class="install-note">처음 구입한 보드는 <strong>새 보드 최초 설치·복구</strong>를 선택하세요. 출고 펌웨어의 버전 조회를 건너뜁니다. 기존 파티션과 설정은 덮어써질 수 있습니다.</p>
-        <p class="install-note" id="firmware-file-note" role="status" aria-live="polite"></p>
-        <p class="install-note"><strong>USB 업데이트 개선</strong> · 실제로 교체될 파티션과 펌웨어 정보를 확인한 뒤 업데이트합니다.</p><p class="install-note"><strong>v1.11a</strong> · 화면 밝기 10~100% 조절과 저장을 지원합니다. 화면 설정 탭을 키우고, 화면 보호 스위치·시간 정렬과 슬라이더를 개선했습니다.</p>
-        <p class="install-note"><strong>v1.10w</strong> · Wi-Fi 업데이트에 8자리 PIN 로그인을 추가하고, 기기 화면에 OBI·버전·빌드 날짜와 시각을 표시합니다.</p>
-        <details class="install-help"><summary>USB 포트가 보이지 않거나 연결되지 않나요?</summary><p>충전 전용 케이블 대신 데이터 케이블을 사용하고, 다른 프로그램의 시리얼 모니터를 닫아 주세요. 그래도 연결되지 않으면 보드의 BOOT 버튼을 누른 상태에서 RESET을 짧게 누른 뒤 BOOT을 놓고 다시 연결해 보세요. 보드에 따라 버튼 이름과 진입 방법이 다를 수 있습니다.</p></details>
-        <noscript><p class="install-note">웹 설치에는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 허용한 뒤 다시 열어 주세요.</p></noscript>
-      </article>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://maydaycom.github.io/mayday-obi/en/" hreflang="en" rel="alternate"/>
+<link href="https://maydaycom.github.io/mayday-obi/" hreflang="ko" rel="alternate"/>
+<meta content="MAYDAY OBI — 마끼다 LXT 배터리용 ESP32-S3 3.5인치 진단 프로젝트. 펌웨어 배포 상태, 실제 보드 사진, 배선도와 BMS 지원 참고자료." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="MAYDAY OBI | Makita LXT" property="og:title"/>
+<meta content="ESP32-S3 3.5인치로 직접 만든 마끼다 LXT 배터리 진단 장치" property="og:description"/>
+<meta content="https://maydaycom.github.io/mayday-obi/assets/mayday-obi-running-v1.10c.jpg" property="og:image"/>
+<meta content="#f5f3ec" name="theme-color"/>
+<title>MAYDAY OBI | 마끼다 LXT 배터리 진단 프로젝트</title>
+<link href="assets/batterist-mayday-logo.jpg" rel="icon" type="image/jpeg"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="assets/installer-actions.css?v=20261204-factory" rel="stylesheet"/>
+<link href="assets/site-refresh.css?v=20261206-refresh" rel="stylesheet"/></head>
+<body class="refresh-design obi-page"><a class="skip" href="#main-content">본문으로 이동</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="#top"><img alt="배터리스트 메이데이" height="39" src="assets/batterist-mayday-logo.jpg" width="39"/><span><strong>배터리스트 메이데이</strong><small>MAYDAY</small></span></a>
+<nav aria-label="제품" class="product-switch"><a aria-current="page" href="https://maydaycom.github.io/mayday-obi/">OBI</a><a href="https://maydaycom.github.io/mayday-deskgear/">DESK</a></nav>
+<a class="lang" href="en/" lang="en">ENG</a>
+</div><nav aria-label="주요 메뉴" class="wrap section-nav"><a href="#firmware">펌웨어</a><a href="#hardware">사용 보드</a><a href="#wiring">배선도</a><a href="#bms-reference">BMS 참고</a><a href="#credits">출처</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener" target="_blank">YouTube</a></nav></header>
+<main id="main-content">
+<section class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy">
+<h1 id="hero-title"><span>마끼다 LXT,</span><span class="accent"><span>배터리 진단·리셋.</span></span></h1>
+<p class="lead"><span>마끼다 LXT 배터리의 전압·오류·잠금 상태를 확인합니다.</span><br/><span>3.5인치 터치스크린에서 진단과 리셋을 진행합니다.</span></p>
+<div class="actions"><a class="button" href="#firmware">USB로 펌웨어 설치</a><a class="button secondary" href="#hardware"><span>보드·배선 확인</span></a></div>
+<div class="product-meta"><span>MAYDAY OBI</span><span>ESP32-S3</span><span>3.5-inch</span></div>
+</div><div class="hero-visual photo-stage"><img alt="MAYDAY OBI 실제 구동 화면" fetchpriority="high" height="320" src="assets/mayday-obi-running-v1.10c.jpg" width="480"/></div></div></section><section class="section obi-details" id="diagnostics"><div class="wrap"><div class="section-heading"><h2><span>배터리 진단 기능</span></h2><p><span>마끼다 LXT 배터리용으로 제작했습니다. 사진과 같은 JC3248W535 보드와 배선 구성을 확인하세요.</span></p></div>
+<div class="detail-grid"><div class="detail-list"><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="6"></rect><path d="M7 10v5m5-5v5m5-5v5M8 3h8"></path></svg><div><h3><span>셀 전압과 배터리 정보</span></h3><p><span>개별 셀 전압, 전압 편차, 온도와 충전 횟수를 기기 화면에서 확인합니다.</span></p></div></article><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"></path></svg><div><h3><span>오류와 잠금 상태</span></h3><p><span>지원하는 배터리의 오류·잠금 상태를 확인하고, 초기화 전후 결과를 비교합니다.</span></p></div></article><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"></path></svg><div><h3><span>진단 기록과 CSV</span></h3><p><span>기기와 웹에서 확인한 진단 기록을 배터리별로 모아 CSV로 받을 수 있습니다.</span></p></div></article></div>
+<div><div class="board-frame"><img alt="ESP32-S3 3.5인치 보드 후면" height="1312" loading="lazy" src="assets/esp32-s3-3.5-back.jpg" width="1536"/></div><div class="hardware-link"><span>JC3248W535 · ESP32-S3</span><a href="#wiring" rel="noopener" target="_blank"><span>배선도 확인</span></a></div></div></div></div></section>
+<section aria-labelledby="firmware-title" class="section" id="firmware"><div class="container">
+<div class="section-heading"><h2 id="firmware-title">USB로 설치하기</h2><p>컴퓨터와 보드를 연결하면<br/>여기서 바로 설치할 수 있습니다.</p></div>
+<div class="release-layout"><article class="release-main">
+<div class="release-top"><span class="pill pill-amber" id="firmware-status">웹 설치 준비</span></div>
+<h3>MAYDAY OBI · ESP32-S3 <span class="release-version">확인 중</span></h3>
+<p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB 설치 완료 <span></span>건</strong> <small>· 집계 시작 <time></time></small></p>
+<p aria-live="polite" id="firmware-message" role="status">설치 가능한 펌웨어를 확인하고 있습니다.</p>
+<ol class="install-steps"><li>PC의 Chrome 또는 Edge에서 이 페이지를 엽니다.</li><li>데이터 전송이 가능한 USB 케이블로 보드를 연결합니다.</li><li>설치 버튼을 누르고 USB 포트를 선택한 뒤, 팝업에서 버전을 확인합니다.</li><li>설치 완료 안내가 나올 때까지 케이블을 연결해 둡니다.</li></ol>
+<div class="install-safety"><p class="install-note">이 홈페이지에 안내된 <a class="inline-jump" href="#hardware">3.5인치 보드</a>용입니다. 설치 중에는 마끼다 배터리 연결을 분리해 주세요. 설치 방식과 지우기 선택에 따라 기존 설정이 초기화될 수 있습니다.</p>
+<label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> 사용 보드가 맞고, 배터리 연결을 분리했으며 설정 초기화 가능성을 확인했습니다.</label></div>
+<div class="install-actions">
+<button class="btn btn-primary" disabled="" id="firmware-pending" type="button">USB로 펌웨어 설치</button>
+<esp-web-install-button hidden="" id="usb-installer">
+<button class="btn btn-primary" disabled="" id="firmware-install" slot="activate" type="button">USB로 펌웨어 설치</button>
+<span slot="unsupported">PC의 Chrome 또는 Edge에서 열어 주세요.</span>
+<span slot="not-allowed">HTTPS 주소에서 열어 주세요.</span>
+</esp-web-install-button>
+<esp-web-install-button hidden="" id="usb-factory-installer">
+<button class="btn btn-factory" disabled="" id="firmware-factory-install" slot="activate" type="button">새 보드 최초 설치·복구</button>
+</esp-web-install-button>
+<a class="btn btn-secondary" download="firmware.bin" hidden="" id="firmware-app-download">업데이트용 BIN ↓</a>
+<a class="btn btn-secondary" download="firmware.factory.bin" hidden="" id="firmware-download">최초 설치·복구용 BIN ↓</a>
+<button class="install-retry" hidden="" id="firmware-retry" type="button">다시 확인</button>
 </div>
-      <article class="deskgear-feature" id="deskgear" aria-labelledby="deskgear-title">
-        <div class="deskgear-feature-copy">
-          <span class="deskgear-kicker">같은 보드 · 또 다른 쓰임</span>
-          <h3 id="deskgear-title">MAYDAY Deskgear <span>BETA</span></h3>
-          <p>시계, 날씨, 타이머, 주식·코인 시세, 유튜브 카운터를 5가지 테마로 즐겨 보세요.</p>
-          <a class="btn btn-primary" href="https://maydaycom.github.io/mayday-deskgear/">Deskgear 둘러보기 ↗</a>
-          <small>OBI v1.10w 이상에서 Wi-Fi 업데이트로 설치하면 두 펌웨어를 전환할 수 있습니다.</small>
-        </div>
-        <a class="deskgear-feature-visual" href="https://maydaycom.github.io/mayday-deskgear/#screens" aria-label="Deskgear 새 테마 화면 보기">
-          <figure><img src="assets/deskgear-orbit-clock.png" alt="PXL4 ORBIT 시계 화면" width="480" height="320" loading="lazy"><figcaption>PXL4 · ORBIT</figcaption></figure>
-          <figure><img src="assets/deskgear-glass-clock.png" alt="PXL5 GLASS 시계 화면" width="480" height="320" loading="lazy"><figcaption>PXL5 · GLASS</figcaption></figure>
-        </a>
-      </article>
-    </div></section>
-
-    <section class="section section-muted" id="hardware" aria-labelledby="hardware-title"><div class="container">
-      <div class="section-heading"><h2 id="hardware-title">사용 보드와 배선</h2><p>ESP32-S3 · 3.5인치 터치스크린. 실제 후면 사진과 <a class="inline-jump" href="#wiring">마끼다 통신 배선</a> · <a class="inline-jump" href="#battery-power">리튬이온 전원 배선</a>을 확인하세요.</p></div>
-      <div class="hardware-purchase"><div><strong>사용한 ESP32-S3 3.5inch 보드</strong><p>구매 전 보드 규격과 커넥터 구성이 사진과 같은지 확인하세요. (같은 제품을 검색해서 저렴한 제품으로 선택하세요.)</p></div><div class="hardware-purchase-links"><a class="btn btn-secondary" href="https://s.click.aliexpress.com/e/_c4VYI0z1" target="_blank" rel="noopener noreferrer sponsored">보드 구매처 ↗</a><a class="btn btn-secondary" href="https://s.click.aliexpress.com/e/_c4NlfP7p" target="_blank" rel="noopener noreferrer sponsored">마끼다 통신단자 ↗</a></div></div>
-      <div class="board-photo-gallery">
-        <figure class="board-photo-card">
-          <div class="board-image"><img src="assets/esp32-s3-3.5-front.jpg" width="360" height="329" loading="lazy" alt="MAYDAY OBI에 사용한 ESP32-S3 3.5인치 터치스크린 보드 전면"></div>
-          <figcaption><strong>보드 전면</strong><span>3.5인치 터치스크린 · 제조사 기본 화면</span></figcaption>
-        </figure>
-        <figure class="board-photo-card pin-marked-board">
-          <div class="board-image pin-photo">
-            <img src="assets/esp32-s3-3.5-back.jpg" width="1536" height="1312" loading="lazy" alt="ESP32-S3 3.5인치 보드 후면. GND와 3.3V는 P3, IO5와 IO6는 P2에 표시되어 있습니다.">
-            <span class="pin-chip pin-chip-p3" aria-label="GND 및 3.3V P3 포트">P3</span>
-            <span class="pin-chip pin-chip-p2" aria-label="IO5 및 IO6 P2 포트">P2</span>
-          </div>
-          <figcaption>
-            <strong>보드 후면 · 사용 포트</strong>
-            <span><b class="port-label">P3</b> · GND / 3.3V</span>
-            <span><b class="port-label">P2</b> · IO5 / IO6 / <b class="port-label">IO9</b></span>
-          </figcaption>
-        </figure>
-      </div>
-      <figure class="wiring-figure" id="wiring">
-        <div class="wiring-figure-head">
-          <div><h3>마끼다 LXT 배선도</h3></div>
-          <a class="wiring-open-desktop" href="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" target="_blank" rel="noopener noreferrer">확대 보기 ↗</a>
-          <a class="wiring-open-mobile" href="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" target="_blank" rel="noopener noreferrer">확대 보기 ↗</a>
-        </div>
-        <div class="wiring-visual">
-          <a class="wiring-image-link wiring-desktop" href="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" target="_blank" rel="noopener noreferrer" aria-label="ESP32-S3와 마끼다 LXT 연결도를 크게 보기">
-            <img src="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" width="1400" height="870" loading="lazy" alt="PC용 배선도: P2 IO5는 통신 2번 DATA, IO6은 6번 ENABLE. P3 GND는 B−, 3.3V는 4.7kΩ 저항을 거쳐 DATA에 연결. 18V B+ 직접 연결 금지.">
-          </a>
-          <a class="wiring-image-link wiring-mobile" href="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" target="_blank" rel="noopener noreferrer" aria-label="스마트폰용 세로 배선도 크게 보기">
-            <img src="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" width="760" height="1460" loading="lazy" alt="모바일 배선도: 마끼다 통신 1번 왼쪽에 별도 B− 주 음극, 2번 DATA와 6번 ENABLE에 각각 P2 IO5와 IO6 연결. P3 GND 및 3.3V 풀업 배선. 18V B+ 직접 연결 금지.">
-          </a>
-        </div>
-        <figcaption><strong>연결:</strong> P2 IO5 → DATA(2번), IO6 → ENABLE(6번) · P3 GND → B− · 3.3V → 4.7kΩ → DATA.</figcaption>
-      </figure>
-      <section class="battery-power-guide" id="battery-power" aria-labelledby="battery-power-title">
-        <div class="battery-power-head">
-          <div><h3 id="battery-power-title">리튬이온 배터리 연결도</h3></div>
-          <a class="battery-open-desktop" href="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" target="_blank" rel="noopener noreferrer">배선도 확대 ↗</a>
-          <a class="battery-open-mobile" href="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" target="_blank" rel="noopener noreferrer">배선도 확대 ↗</a>
-        </div>
-        <p class="battery-power-intro">배터리 <strong>+ / −는 P5 전원 단자</strong>에 연결합니다. 전압 측정용 두 가닥에는 각각 <strong>100kΩ 저항</strong>을 넣고, <strong>두 저항이 만나는 지점을 기판에 표시된 IO9</strong>에 연결합니다.</p>
-        <div class="battery-power-visual">
-          <a class="battery-wiring-desktop" href="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" target="_blank" rel="noopener noreferrer" aria-label="배터리가 가운데 있고 왼쪽 P5 전원, 오른쪽 IO9 측정 회로를 표시한 배선도 크게 보기">
-            <img src="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" width="1400" height="670" loading="lazy" alt="1셀 리튬이온 배터리 가운데, 왼쪽에 P5 플러스와 마이너스 전원 연결, 오른쪽에 플러스와 마이너스의 100kΩ 저항 2개가 하나로 합쳐져 IO9로 연결된 배선도.">
-          </a>
-          <a class="battery-wiring-mobile" href="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" target="_blank" rel="noopener noreferrer" aria-label="스마트폰용 배터리 전원 및 IO9 저항 분압 연결도 크게 보기">
-            <img src="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" width="760" height="900" loading="lazy" alt="스마트폰용 배선도: 배터리 가운데, 왼쪽 P5 전원 플러스·마이너스, 오른쪽 100kΩ 저항 2개가 한 지점에서 만나 IO9 하나에 연결.">
-          </a>
-        </div>
-        <p class="battery-power-caption">보호회로가 있는 1셀(1S) 배터리를 사용하고 P5의 실제 +/− 극성을 확인하세요.</p>
-      </section>
-      <div class="warning"><strong>사용 범위</strong><span>마끼다 LXT 전용입니다. 다른 배터리 플랫폼이나 핀 배열이 다른 보드에는 연결하지 마세요.</span></div>
-      <div class="bms-reference" id="bms-reference">
-        <div class="bms-title"><h3>지원 BMS 참고</h3><p>원본 OBI의 공개 자료 기준입니다. <strong>MAYDAY OBI에서 직접 검증한 지원 목록은 아닙니다.</strong></p></div>
-        <div class="bms-columns">
-          <div class="bms-box bms-supported"><h4>지원으로 표기된 기판</h4><ul>
-            <li><strong>LIPW014 · LIPW015</strong><small>MAK02</small></li>
-            <li><strong>LIPW017</strong><small>STM32L051C8</small></li>
-            <li><strong>BL1850B-D · BL1850B · BL1840B</strong><small>RL78 / RAJ240080DFP</small></li>
-            <li><strong>BL1815N / BL1820 기판</strong><small>MAK01</small></li>
-          </ul></div>
-          <div class="bms-box bms-unsupported"><h4>미지원으로 표기된 기판</h4><ul>
-            <li><strong>LIP5002 · LIPW001</strong><small>MC908JK3E</small></li>
-            <li><strong>LIPW002 · 003 · 005 · 006</strong><small>uPD78F0513</small></li>
-            <li><strong>LIPW011 · 012 · 013</strong><small>uPD78F0513</small></li>
-            <li><strong>일부 구형 BL1820 기판</strong><small>미표기 PCB · uPD78F0513</small></li>
-          </ul></div>
-        </div>
-        <p class="bms-notice">같은 배터리 모델에도 다른 BMS 기판이 들어갈 수 있습니다. 오류 해제가 배터리의 안전을 보장하지는 않습니다.</p>
-        <div class="bms-links"><a href="https://github.com/mnh-jansson/open-battery-information/wiki/Makita" target="_blank" rel="noopener noreferrer">원본 OBI BMS 지원표 ↗</a></div>
-      </div>
-    </div></section>
-
-    <section class="section section-muted" id="credits" aria-labelledby="credits-title"><div class="container">
-      <div class="section-heading"><h2 id="credits-title">자료 출처</h2></div>
-      <div class="credits-panel">
-        <p>MAYDAY OBI는 <strong>Martin Jansson</strong>의 <strong>Open Battery Information (OBI)</strong>을 바탕으로 제작한 비공식 프로젝트입니다.</p>
-        <div class="credit-links">
-          <a href="https://github.com/mnh-jansson/open-battery-information" target="_blank" rel="noopener noreferrer">원본 OBI GitHub ↗</a>
-          <a href="https://github.com/mnh-jansson/open-battery-information/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">원본 MIT 라이선스 ↗</a>
-          <a href="https://ai.kenhsangtao.com/makita/" target="_blank" rel="noopener noreferrer">KST 참고 프로젝트 ↗</a>
-        </div>
-        <p class="credit-detail">원본 OBI: MIT License · Copyright (c) 2024 Martin Jansson. Makita의 공식 제품이나 후원 프로젝트가 아닙니다.</p>
-      </div>
-    </div></section>
-  </main>
-  <footer class="site-footer"><div class="container footer-line"><div class="footer-brand"><img src="assets/batterist-mayday-logo.jpg" alt="배터리스트 메이데이 원본 로고" class="footer-brand-logo" width="46" height="46" loading="lazy"><span class="footer-brand-text"><strong>MAYDAY OBI</strong><span>© 2026 MAYDAY</span></span></div><div class="footer-links"><a href="https://github.com/MayDayCom/mayday-obi" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.youtube.com/@batterist_mayday" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="footer-hits" href="https://hits.sh/maydaycom.github.io/mayday-obi/" target="_blank" rel="noopener noreferrer" aria-label="페이지 조회 통계 보기 (새 탭)" title="페이지 조회 통계 보기 (새 탭)"><img src="https://hits.sh/maydaycom.github.io/mayday-obi.svg?style=flat&amp;label=%EC%A1%B0%ED%9A%8C&amp;color=325e49&amp;labelColor=626860" alt="페이지 조회 수" height="20" decoding="async"></a></div></div></footer>
-  <script type="module" src="assets/firmware-installer-public-r4.js?v=20261204-mayday-desk"></script>
-  <script type="module" src="assets/firmware-install-count.js?v=20261112-d1-counter"></script>
-</body>
+<p class="install-note">처음 구입한 보드는 <strong>새 보드 최초 설치·복구</strong>를 선택하세요. 출고 펌웨어의 버전 조회를 건너뜁니다. 기존 파티션과 설정은 덮어써질 수 있습니다.</p>
+<p aria-live="polite" class="install-note" id="firmware-file-note" role="status"></p>
+<p class="install-note"><strong>USB 업데이트 개선</strong> · 실제로 교체될 파티션과 펌웨어 정보를 확인한 뒤 업데이트합니다.</p><p class="install-note"><strong>v1.11a</strong> · 화면 밝기 10~100% 조절과 저장을 지원합니다. 화면 설정 탭을 키우고, 화면 보호 스위치·시간 정렬과 슬라이더를 개선했습니다.</p>
+<p class="install-note"><strong>v1.10w</strong> · Wi-Fi 업데이트에 8자리 PIN 로그인을 추가하고, 기기 화면에 OBI·버전·빌드 날짜와 시각을 표시합니다.</p>
+<details class="install-help"><summary>USB 포트가 보이지 않거나 연결되지 않나요?</summary><p>충전 전용 케이블 대신 데이터 케이블을 사용하고, 다른 프로그램의 시리얼 모니터를 닫아 주세요. 그래도 연결되지 않으면 보드의 BOOT 버튼을 누른 상태에서 RESET을 짧게 누른 뒤 BOOT을 놓고 다시 연결해 보세요. 보드에 따라 버튼 이름과 진입 방법이 다를 수 있습니다.</p></details>
+<noscript><p class="install-note">웹 설치에는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 허용한 뒤 다시 열어 주세요.</p></noscript>
+</article>
+</div>
+<article aria-labelledby="deskgear-title" class="deskgear-feature" id="deskgear">
+<div class="deskgear-feature-copy">
+<h3 id="deskgear-title">MAYDAY Deskgear <span>BETA</span></h3>
+<p>시계, 날씨, 타이머, 주식·코인 시세, 유튜브 카운터를 5가지 테마로 즐겨 보세요.</p>
+<a class="btn btn-primary" href="https://maydaycom.github.io/mayday-deskgear/">Deskgear 둘러보기</a>
+<small>OBI v1.10w 이상에서 Wi-Fi 업데이트로 설치하면 두 펌웨어를 전환할 수 있습니다.</small>
+</div>
+<a aria-label="Deskgear 새 테마 화면 보기" class="deskgear-feature-visual" href="https://maydaycom.github.io/mayday-deskgear/#screens">
+<figure><img alt="PXL4 ORBIT 시계 화면" height="320" loading="lazy" src="assets/deskgear-orbit-clock.png" width="480"/><figcaption>PXL4 · ORBIT</figcaption></figure>
+<figure><img alt="PXL5 GLASS 시계 화면" height="320" loading="lazy" src="assets/deskgear-glass-clock.png" width="480"/><figcaption>PXL5 · GLASS</figcaption></figure>
+</a>
+</article>
+</div></section>
+<section aria-labelledby="hardware-title" class="section section-muted" id="hardware"><div class="container">
+<div class="section-heading"><h2 id="hardware-title">사용 보드와 배선</h2><p>ESP32-S3 · 3.5인치 터치스크린. 실제 후면 사진과 <a class="inline-jump" href="#wiring">마끼다 통신 배선</a> · <a class="inline-jump" href="#battery-power">리튬이온 전원 배선</a>을 확인하세요.</p></div>
+<div class="hardware-purchase"><div><strong>사용한 ESP32-S3 3.5inch 보드</strong><p>구매 전 보드 규격과 커넥터 구성이 사진과 같은지 확인하세요. (같은 제품을 검색해서 저렴한 제품으로 선택하세요.)</p></div><div class="hardware-purchase-links"><a class="btn btn-secondary" href="https://s.click.aliexpress.com/e/_c4VYI0z1" rel="noopener noreferrer sponsored" target="_blank">보드 구매처</a><a class="btn btn-secondary" href="https://s.click.aliexpress.com/e/_c4NlfP7p" rel="noopener noreferrer sponsored" target="_blank">마끼다 통신단자</a></div></div>
+<div class="board-photo-gallery">
+<figure class="board-photo-card">
+<div class="board-image"><img alt="MAYDAY OBI에 사용한 ESP32-S3 3.5인치 터치스크린 보드 전면" height="329" loading="lazy" src="assets/esp32-s3-3.5-front.jpg" width="360"/></div>
+<figcaption><strong>보드 전면</strong><span>3.5인치 터치스크린 · 제조사 기본 화면</span></figcaption>
+</figure>
+<figure class="board-photo-card pin-marked-board">
+<div class="board-image pin-photo">
+<img alt="ESP32-S3 3.5인치 보드 후면. GND와 3.3V는 P3, IO5와 IO6는 P2에 표시되어 있습니다." height="1312" loading="lazy" src="assets/esp32-s3-3.5-back.jpg" width="1536"/>
+<span aria-label="GND 및 3.3V P3 포트" class="pin-chip pin-chip-p3">P3</span>
+<span aria-label="IO5 및 IO6 P2 포트" class="pin-chip pin-chip-p2">P2</span>
+</div>
+<figcaption>
+<strong>보드 후면 · 사용 포트</strong>
+<span><b class="port-label">P3</b> · GND / 3.3V</span>
+<span><b class="port-label">P2</b> · IO5 / IO6 / <b class="port-label">IO9</b></span>
+</figcaption>
+</figure>
+</div>
+<figure class="wiring-figure" id="wiring">
+<div class="wiring-figure-head">
+<div><h3>마끼다 LXT 배선도</h3></div>
+<a class="wiring-open-desktop" href="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" rel="noopener noreferrer" target="_blank">확대 보기</a>
+<a class="wiring-open-mobile" href="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" rel="noopener noreferrer" target="_blank">확대 보기</a>
+</div>
+<div class="wiring-visual">
+<a aria-label="ESP32-S3와 마끼다 LXT 연결도를 크게 보기" class="wiring-image-link wiring-desktop" href="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" rel="noopener noreferrer" target="_blank">
+<img alt="PC용 배선도: P2 IO5는 통신 2번 DATA, IO6은 6번 ENABLE. P3 GND는 B−, 3.3V는 4.7kΩ 저항을 거쳐 DATA에 연결. 18V B+ 직접 연결 금지." height="870" loading="lazy" src="assets/mayday-obi-lxt-wiring.svg?v=20261029-io-labels-clean" width="1400"/>
+</a>
+<a aria-label="스마트폰용 세로 배선도 크게 보기" class="wiring-image-link wiring-mobile" href="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" rel="noopener noreferrer" target="_blank">
+<img alt="모바일 배선도: 마끼다 통신 1번 왼쪽에 별도 B− 주 음극, 2번 DATA와 6번 ENABLE에 각각 P2 IO5와 IO6 연결. P3 GND 및 3.3V 풀업 배선. 18V B+ 직접 연결 금지." height="1460" loading="lazy" src="assets/mayday-obi-lxt-wiring-mobile.svg?v=20261029-io-labels-clean" width="760"/>
+</a>
+</div>
+<figcaption><strong>연결:</strong> P2 IO5 → DATA(2번), IO6 → ENABLE(6번) · P3 GND → B− · 3.3V → 4.7kΩ → DATA.</figcaption>
+</figure>
+<section aria-labelledby="battery-power-title" class="battery-power-guide" id="battery-power">
+<div class="battery-power-head">
+<div><h3 id="battery-power-title">리튬이온 배터리 연결도</h3></div>
+<a class="battery-open-desktop" href="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" rel="noopener noreferrer" target="_blank">배선도 확대</a>
+<a class="battery-open-mobile" href="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" rel="noopener noreferrer" target="_blank">배선도 확대</a>
+</div>
+<p class="battery-power-intro">배터리 <strong>+ / −는 P5 전원 단자</strong>에 연결합니다. 전압 측정용 두 가닥에는 각각 <strong>100kΩ 저항</strong>을 넣고, <strong>두 저항이 만나는 지점을 기판에 표시된 IO9</strong>에 연결합니다.</p>
+<div class="battery-power-visual">
+<a aria-label="배터리가 가운데 있고 왼쪽 P5 전원, 오른쪽 IO9 측정 회로를 표시한 배선도 크게 보기" class="battery-wiring-desktop" href="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" rel="noopener noreferrer" target="_blank">
+<img alt="1셀 리튬이온 배터리 가운데, 왼쪽에 P5 플러스와 마이너스 전원 연결, 오른쪽에 플러스와 마이너스의 100kΩ 저항 2개가 하나로 합쳐져 IO9로 연결된 배선도." height="670" loading="lazy" src="assets/mayday-obi-1s-battery-wiring.svg?v=20261029-public-cleanup" width="1400"/>
+</a>
+<a aria-label="스마트폰용 배터리 전원 및 IO9 저항 분압 연결도 크게 보기" class="battery-wiring-mobile" href="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" rel="noopener noreferrer" target="_blank">
+<img alt="스마트폰용 배선도: 배터리 가운데, 왼쪽 P5 전원 플러스·마이너스, 오른쪽 100kΩ 저항 2개가 한 지점에서 만나 IO9 하나에 연결." height="900" loading="lazy" src="assets/mayday-obi-1s-battery-wiring-mobile.svg?v=20261029-public-cleanup" width="760"/>
+</a>
+</div>
+<p class="battery-power-caption">보호회로가 있는 1셀(1S) 배터리를 사용하고 P5의 실제 +/− 극성을 확인하세요.</p>
+</section>
+<div class="warning"><strong>사용 범위</strong><span>마끼다 LXT 전용입니다. 다른 배터리 플랫폼이나 핀 배열이 다른 보드에는 연결하지 마세요.</span></div>
+<div class="bms-reference" id="bms-reference">
+<div class="bms-title"><h3>지원 BMS 참고</h3><p>원본 OBI의 공개 자료 기준입니다. <strong>MAYDAY OBI에서 직접 검증한 지원 목록은 아닙니다.</strong></p></div>
+<div class="bms-columns">
+<div class="bms-box bms-supported"><h4>지원으로 표기된 기판</h4><ul>
+<li><strong>LIPW014 · LIPW015</strong><small>MAK02</small></li>
+<li><strong>LIPW017</strong><small>STM32L051C8</small></li>
+<li><strong>BL1850B-D · BL1850B · BL1840B</strong><small>RL78 / RAJ240080DFP</small></li>
+<li><strong>BL1815N / BL1820 기판</strong><small>MAK01</small></li>
+</ul></div>
+<div class="bms-box bms-unsupported"><h4>미지원으로 표기된 기판</h4><ul>
+<li><strong>LIP5002 · LIPW001</strong><small>MC908JK3E</small></li>
+<li><strong>LIPW002 · 003 · 005 · 006</strong><small>uPD78F0513</small></li>
+<li><strong>LIPW011 · 012 · 013</strong><small>uPD78F0513</small></li>
+<li><strong>일부 구형 BL1820 기판</strong><small>미표기 PCB · uPD78F0513</small></li>
+</ul></div>
+</div>
+<p class="bms-notice">같은 배터리 모델에도 다른 BMS 기판이 들어갈 수 있습니다. 오류 해제가 배터리의 안전을 보장하지는 않습니다.</p>
+<div class="bms-links"><a href="https://github.com/mnh-jansson/open-battery-information/wiki/Makita" rel="noopener noreferrer" target="_blank">원본 OBI BMS 지원표</a></div>
+</div>
+</div></section>
+<section aria-labelledby="credits-title" class="section section-muted" id="credits"><div class="container">
+<div class="section-heading"><h2 id="credits-title">자료 출처</h2></div>
+<div class="credits-panel">
+<p>MAYDAY OBI는 <strong>Martin Jansson</strong>의 <strong>Open Battery Information (OBI)</strong>을 바탕으로 제작한 비공식 프로젝트입니다.</p>
+<div class="credit-links">
+<a href="https://github.com/mnh-jansson/open-battery-information" rel="noopener noreferrer" target="_blank">원본 OBI GitHub</a>
+<a href="https://github.com/mnh-jansson/open-battery-information/blob/main/LICENSE.md" rel="noopener noreferrer" target="_blank">원본 MIT 라이선스</a>
+<a href="https://ai.kenhsangtao.com/makita/" rel="noopener noreferrer" target="_blank">KST 참고 프로젝트</a>
+</div>
+<p class="credit-detail">원본 OBI: MIT License · Copyright (c) 2024 Martin Jansson. Makita의 공식 제품이나 후원 프로젝트가 아닙니다.</p>
+</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-line"><div class="footer-brand"><img alt="배터리스트 메이데이 원본 로고" class="footer-brand-logo" height="46" loading="lazy" src="assets/batterist-mayday-logo.jpg" width="46"/><span class="footer-brand-text"><strong>MAYDAY OBI</strong><span>© 2026 MAYDAY</span></span></div><div class="footer-links"><a href="https://github.com/MayDayCom/mayday-obi" rel="noopener noreferrer" target="_blank">GitHub</a><a href="https://www.youtube.com/@batterist_mayday" rel="noopener noreferrer" target="_blank">YouTube</a><a aria-label="페이지 조회 통계 보기 (새 탭)" class="footer-hits" href="https://hits.sh/maydaycom.github.io/mayday-obi/" rel="noopener noreferrer" target="_blank" title="페이지 조회 통계 보기 (새 탭)"><img alt="페이지 조회 수" decoding="async" height="20" src="https://hits.sh/maydaycom.github.io/mayday-obi.svg?style=flat&amp;label=%EC%A1%B0%ED%9A%8C&amp;color=325e49&amp;labelColor=626860"/></a></div></div></footer>
+<script src="assets/firmware-installer-public-r4.js?v=20261204-mayday-desk" type="module"></script>
+<script src="assets/firmware-install-count.js?v=20261112-d1-counter" type="module"></script>
+<script src="assets/site-refresh.js?v=20261206-refresh" type="module"></script></body>
 </html>

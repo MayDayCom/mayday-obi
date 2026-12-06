@@ -1,5 +1,14 @@
 # MAYDAY OBI
 
+## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
+
+- 승인한 OBI·DESK 미리보기 디자인을 한글·영문 홈페이지에 적용했습니다. 공통 로고·제품 이동·메뉴·폰트를 정리하고 불필요한 대각선 화살표와 모호한 홍보 문구를 제거했습니다.
+- 기존 USB 업데이트·새 보드 최초 설치/복구·BIN 다운로드·버전 표시·설치 집계·방문 카운터를 유지합니다. 기존 설치 및 통신 JavaScript와 BIN 파일은 변경하지 않았습니다.
+- OBI의 보드 사진·구매 링크·통신/전원 배선도·지원 BMS·출처와 DESK의 30개 테마 화면·설정 예시·Wi-Fi 전환 안내·업데이트 기록을 유지했습니다. DESK의 PXL/화면 선택은 실제 화면 이미지를 변경합니다.
+- 수정 전 두 저장소의 전체 파일과 Git 이력을 ZIP으로 백업하고 각 파일의 SHA-256과 압축 무결성을 검증했습니다. PC·모바일 렌더링, 페이지 링크/ID 보존, 테마 선택 조합 및 기존 USB 테스트를 확인했습니다. 이번 작업은 웹페이지 변경이며 실제 USB 플래시는 수행하지 않았습니다.
+
+Applied the approved website design to Korean and English pages while preserving installation, recovery, downloads, firmware versions, counters, wiring, compatibility, credits and update history. Deskgear keeps all 30 screenshots and adds interactive PXL/screen selection. Existing installer modules and firmware binaries are unchanged. Full repository backups, content/asset checks, responsive rendering, theme-selection checks and existing USB regression tests completed; no device was flashed during this website update.
+
 ## 2026-12-04 · 펌웨어 표시 이름 / Firmware display names
 
 - 설치할·교체될·유지될 펌웨어 이름을 `MAYDAY_OBI`, `MAYDAY_DESK`로 통일했습니다. 파티션 우선 표기, 오른쪽 정렬, 실제 버전은 유지합니다.
