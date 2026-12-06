@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- 반복된 제품 이름과 기존 Wi-Fi 전환 안내를 정리했습니다. 설치·최초 복구·다운로드·보드/배선·지원 BMS·집계 기능은 유지합니다. / Removed the repeated product label and obsolete Wi-Fi switching note while keeping installation, recovery, downloads, wiring, compatibility and counters.
+
 - PC 구도를 재정리했습니다. 메뉴를 한 줄로 통합하고 제목·이미지·섹션 간격을 조정했습니다. USB 설치 조작과 업데이트 기록을 나누어 빈 왼쪽 열을 제거했으며, 세로로 긴 데스크톱 보기에서는 한 열로 표시합니다. / Rebalanced desktop typography, imagery and spacing; combined desktop navigation and separated installation controls from update history. Tall portrait desktop viewports use a single-column layout.
 
 - 첫 화면의 브라우저 높이 강제 채움을 제거했습니다. PC와 모바일 데스크톱 보기에서 화면이 세로로 길어도 과도한 빈 공간이 생기지 않습니다. / Removed viewport-height hero sizing to prevent excessive whitespace on tall desktop viewports and mobile desktop mode.

@@ -28,26 +28,13 @@
 <h1 id="hero-title"><span>마끼다 LXT,</span><span class="accent"><span>배터리 진단·리셋.</span></span></h1>
 <p class="lead"><span>마끼다 LXT 배터리의 전압·오류·잠금 상태를 확인합니다.</span><br/><span>3.5인치 터치스크린에서 진단과 리셋을 진행합니다.</span></p>
 <div class="actions"><a class="button" href="#firmware">USB로 펌웨어 설치</a><a class="button secondary" href="#hardware"><span>보드·배선 확인</span></a></div>
-<div class="product-meta"><span>MAYDAY OBI</span><span>ESP32-S3</span><span>3.5-inch</span></div>
+<div class="product-meta"><span>ESP32-S3</span><span>3.5-inch</span></div>
 </div><div class="hero-visual photo-stage"><img alt="MAYDAY OBI 실제 구동 화면" fetchpriority="high" height="320" src="assets/mayday-obi-running-v1.10c.jpg" width="480"/></div></div></section><section class="section obi-details" id="diagnostics"><div class="wrap"><div class="section-heading"><h2><span>배터리 진단 기능</span></h2><p><span>마끼다 LXT 배터리용으로 제작했습니다. 사진과 같은 JC3248W535 보드와 배선 구성을 확인하세요.</span></p></div>
 <div class="detail-grid"><div class="detail-list"><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="6"></rect><path d="M7 10v5m5-5v5m5-5v5M8 3h8"></path></svg><div><h3><span>셀 전압과 배터리 정보</span></h3><p><span>개별 셀 전압, 전압 편차, 온도와 충전 횟수를 기기 화면에서 확인합니다.</span></p></div></article><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"></path></svg><div><h3><span>오류와 잠금 상태</span></h3><p><span>지원하는 배터리의 오류·잠금 상태를 확인하고, 초기화 전후 결과를 비교합니다.</span></p></div></article><article class="detail-row"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"></path></svg><div><h3><span>진단 기록과 CSV</span></h3><p><span>기기와 웹에서 확인한 진단 기록을 배터리별로 모아 CSV로 받을 수 있습니다.</span></p></div></article></div>
 <div><div class="board-frame"><img alt="ESP32-S3 3.5인치 보드 후면" height="1312" loading="lazy" src="assets/esp32-s3-3.5-back.jpg" width="1536"/></div><div class="hardware-link"><span>JC3248W535 · ESP32-S3</span><a href="#wiring" rel="noopener" target="_blank"><span>배선도 확인</span></a></div></div></div></div></section>
 <section aria-labelledby="firmware-title" class="section" id="firmware"><div class="container">
 <div class="section-heading"><h2 id="firmware-title">USB로 설치하기</h2><p>컴퓨터와 보드를 연결하면<br/>여기서 바로 설치할 수 있습니다.</p></div>
 <div class="release-layout"><article class="release-main">
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="install-primary"><div class="release-top"><span class="pill pill-amber" id="firmware-status">웹 설치 준비</span></div><h3>MAYDAY OBI · ESP32-S3 <span class="release-version">확인 중</span></h3><p class="release-install-count" hidden="" id="firmware-install-count"><strong>USB 설치 완료 <span></span>건</strong> <small>· 집계 시작 <time></time></small></p><p aria-live="polite" id="firmware-message" role="status">설치 가능한 펌웨어를 확인하고 있습니다.</p><ol class="install-steps"><li>PC의 Chrome 또는 Edge에서 이 페이지를 엽니다.</li><li>데이터 전송이 가능한 USB 케이블로 보드를 연결합니다.</li><li>설치 버튼을 누르고 USB 포트를 선택한 뒤, 팝업에서 버전을 확인합니다.</li><li>설치 완료 안내가 나올 때까지 케이블을 연결해 둡니다.</li></ol><div class="install-safety"><p class="install-note">이 홈페이지에 안내된 <a class="inline-jump" href="#hardware">3.5인치 보드</a>용입니다. 설치 중에는 마끼다 배터리 연결을 분리해 주세요. 설치 방식과 지우기 선택에 따라 기존 설정이 초기화될 수 있습니다.</p>
 <label class="install-confirm"><input id="firmware-confirm" type="checkbox"/> 사용 보드가 맞고, 배터리 연결을 분리했으며 설정 초기화 가능성을 확인했습니다.</label></div><div class="install-actions">
 <button class="btn btn-primary" disabled="" id="firmware-pending" type="button">USB로 펌웨어 설치</button>
@@ -69,7 +56,7 @@
 <h3 id="deskgear-title">MAYDAY Deskgear <span>BETA</span></h3>
 <p>시계, 날씨, 타이머, 주식·코인 시세, 유튜브 카운터를 5가지 테마로 즐겨 보세요.</p>
 <a class="btn btn-primary" href="https://maydaycom.github.io/mayday-deskgear/">Deskgear 둘러보기</a>
-<small>OBI v1.10w 이상에서 Wi-Fi 업데이트로 설치하면 두 펌웨어를 전환할 수 있습니다.</small>
+
 </div>
 <a aria-label="Deskgear 새 테마 화면 보기" class="deskgear-feature-visual" href="https://maydaycom.github.io/mayday-deskgear/#screens">
 <figure><img alt="PXL4 ORBIT 시계 화면" height="320" loading="lazy" src="assets/deskgear-orbit-clock.png" width="480"/><figcaption>PXL4 · ORBIT</figcaption></figure>
