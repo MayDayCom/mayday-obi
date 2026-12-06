@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- 첫 화면의 브라우저 높이 강제 채움을 제거했습니다. PC와 모바일 데스크톱 보기에서 화면이 세로로 길어도 과도한 빈 공간이 생기지 않습니다. / Removed viewport-height hero sizing to prevent excessive whitespace on tall desktop viewports and mobile desktop mode.
+
 - 승인한 OBI·DESK 미리보기 디자인을 한글·영문 홈페이지에 적용했습니다. 공통 로고·제품 이동·메뉴·폰트를 정리하고 불필요한 대각선 화살표와 모호한 홍보 문구를 제거했습니다.
 - 기존 USB 업데이트·새 보드 최초 설치/복구·BIN 다운로드·버전 표시·설치 집계·방문 카운터를 유지합니다. 기존 설치 및 통신 JavaScript와 BIN 파일은 변경하지 않았습니다.
 - OBI의 보드 사진·구매 링크·통신/전원 배선도·지원 BMS·출처와 DESK의 30개 테마 화면·설정 예시·Wi-Fi 전환 안내·업데이트 기록을 유지했습니다. DESK의 PXL/화면 선택은 실제 화면 이미지를 변경합니다.
