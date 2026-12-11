@@ -31,3 +31,8 @@
 - Backup ZIP integrity and Git bundle verification passed for both repositories; backup tags pushed before deployment.
 - Firmware SHA-256 and original installer source integrity are recorded in web-integrity.json.
 - No USB port opened and no actual device firmware installation performed during this website change.
+
+### Visitor copy cleanup / 방문자 문구 정리
+
+- Removed the developer-facing website redesign and preservation notice from both Korean and English pages. / 한글·영문 페이지에서 방문자에게 불필요한 홈페이지 작업 설명 문구를 삭제했습니다.
+- Installation instructions, safety checks, firmware history and functionality remain unchanged. / 설치 안내·확인 항목·펌웨어 업데이트 기록과 기능은 유지합니다.
