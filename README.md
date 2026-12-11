@@ -223,3 +223,10 @@ MAYDAY OBI는 **Martin Jansson**의 [Open Battery Information](https://github.co
 원본 OBI: [MIT License](https://github.com/mnh-jansson/open-battery-information/blob/main/LICENSE.md) · Copyright (c) 2024 Martin Jansson.
 
 참고: [KST Makita 프로젝트](https://ai.kenhsangtao.com/makita/). 본 프로젝트는 Makita의 공식 제품이나 후원 프로젝트가 아닙니다.
+
+
+## 홈페이지 디자인 / Website design
+
+Raycast 방향의 진단·USB 우선 화면으로 한글/영문 홈페이지를 새롭게 정리했습니다. / Refreshed the Korean and English site with a Raycast-inspired diagnostic and USB-first layout.
+
+설치 기능·펌웨어·카운터·기존 안내 자료는 유지합니다. 백업 기준과 롤백 방법: [웹 변경 로그](docs/web-redesign.md). / Installation, firmware, counters and reference content are preserved. See the [website change and rollback log](docs/web-redesign.md).

@@ -1,0 +1,10 @@
+{
+  "before": "eb5f207d9b4bfe2ad04ae729745f43e970f40d1a",
+  "backupTag": "backup/web-before-redesign-20261211-233526",
+  "unchangedFirmwareSHA256": {
+    "firmware/firmware.bin": "2f8d7baee493e18007f948d7b3abf95dc6aa667f0b7f1ab6b2277b831d153c45",
+    "firmware/firmware.factory.bin": "07e29e8059804076eec5441c6ed4bbe254cf6e4b1b12154141884c5905e5c386"
+  },
+  "existingInstallerModulesUnchanged": true,
+  "contentAndResourceChecks": "passed"
+}
