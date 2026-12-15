@@ -1,5 +1,11 @@
 # MAYDAY OBI
 
+## 2026-12-15 · 설치 페이지 개편 / Installation page refresh
+
+- 한글·영문 상단 메뉴를 왼쪽에 모으고 제품 전환 옆에 언어 선택을 배치했습니다. OBI 실물 사진과 예시 측정값을 강조하고 보드 전후면 사진, 통신 및 전원 배선도 확대 보기를 추가했습니다.
+- Inspect the device photo, example readings, board photos and wiring diagrams in the new layout. Firmware **v1.11a** and the USB installer are unchanged.
+- [변경 내역·검증·복원 / Verification and rollback](docs/web-20261215.md)
+
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
 - Deskgear 소개 위치를 지원 BMS 참고 바로 위로 조정하고 주변 배선 안내/BMS 영역과 간격을 맞췄습니다. / Positioned the Deskgear card immediately before supported BMS references and aligned its spacing with the surrounding hardware content.
